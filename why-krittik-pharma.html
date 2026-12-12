@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Why Krittik Pharma — Five Atoms, One Compound</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f5f3ee;
+        --ink: #2e2622;
+        --muted: #6b5d52;
+        --tan: #a67c52;
+        --dot: rgba(46, 38, 34, 0.11);
+        --ghost: rgba(166, 124, 82, 0.24);
+        --halo: rgba(166, 124, 82, 0.14);
+        --surface-btn: transparent;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #231d19;
+          --ink: #f5f3ee;
+          --muted: #c2b4a6;
+          --tan: #a67c52;
+          --dot: rgba(245, 243, 238, 0.08);
+          --ghost: rgba(166, 124, 82, 0.3);
+          --halo: rgba(166, 124, 82, 0.14);
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        overflow-x: hidden;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .kp-why-section {
+        background-color: var(--bg);
+        background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+        background-size: 26px 26px;
+        color: var(--ink);
+        padding: clamp(48px, 6vw, 84px) clamp(16px, 4vw, 40px);
+        overflow-x: clip;
+      }
+
+      .kp-why-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+
+      .kp-why-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: clamp(24px, 3vw, 40px);
+        flex-wrap: wrap;
+      }
+
+      .kp-why-header-copy {
+        max-width: 660px;
+      }
+
+      .kp-eyebrow {
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--tan);
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .kp-heading {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(34px, 4.2vw, 54px);
+        font-weight: 600;
+        line-height: 1.08;
+        color: var(--ink);
+        margin-bottom: 12px;
+      }
+
+      .kp-intro {
+        font-size: clamp(14px, 1.2vw, 16px);
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .kp-pause-btn {
+        background: var(--surface-btn);
+        color: var(--ink);
+        border: 1px solid var(--tan);
+        border-radius: 999px;
+        padding: 9px 20px;
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 0.22s ease, color 0.22s ease;
+      }
+
+      .kp-pause-btn:hover {
+        background-color: var(--tan);
+        color: #f5f3ee;
+      }
+
+      .kp-pause-btn:focus-visible {
+        outline: 2px solid var(--tan);
+        outline-offset: 3px;
+      }
+
+      .kp-molecule-stage {
+        position: relative;
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        aspect-ratio: 1100 / 700;
+        transition: opacity 0.5s ease;
+      }
+
+      .kp-molecule-stage.is-fading {
+        opacity: 0;
+      }
+
+      .kp-molecule-svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        overflow: visible;
+      }
+
+      .kp-ghost-ring {
+        fill: none;
+        stroke: var(--ghost);
+        stroke-width: 1.5;
+        stroke-dasharray: 5 6;
+      }
+
+      .kp-bond-line {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 3;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 650ms cubic-bezier(0.55, 0.1, 0.3, 1);
+      }
+
+      .kp-atom-pulse {
+        fill: none;
+        stroke: var(--tan);
+        stroke-width: 2;
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .kp-atom-group.is-current .kp-atom-pulse {
+        animation: kpAtomPulse 2s ease-out infinite;
+      }
+
+      @keyframes kpAtomPulse {
+        0% {
+          opacity: 0.65;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.52);
+        }
+      }
+
+      .kp-atom-circle {
+        fill: var(--bg);
+        stroke: var(--tan);
+        stroke-width: 2;
+        stroke-dasharray: 5 4;
+        opacity: 0.5;
+        transition: fill 0.35s ease, stroke 0.35s ease, opacity 0.35s ease;
+      }
+
+      .kp-atom-symbol {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 26px;
+        font-weight: 600;
+        fill: var(--tan);
+        opacity: 0.55;
+        text-anchor: middle;
+        dominant-baseline: central;
+        transition: fill 0.35s ease, opacity 0.35s ease;
+        pointer-events: none;
+      }
+
+      .kp-atom-group.is-current .kp-atom-circle {
+        fill: var(--tan);
+        stroke: var(--tan);
+        stroke-dasharray: none;
+        opacity: 1;
+      }
+
+      .kp-atom-group.is-current .kp-atom-symbol {
+        fill: #f5f3ee;
+        opacity: 1;
+      }
+
+      .kp-atom-group.is-done .kp-atom-circle {
+        fill: var(--ink);
+        stroke: var(--ink);
+        stroke-dasharray: none;
+        opacity: 1;
+      }
+
+      .kp-atom-group.is-done .kp-atom-symbol {
+        fill: var(--bg);
+        opacity: 1;
+      }
+
+      .kp-center-halo {
+        fill: var(--halo);
+        opacity: 0;
+        transition: opacity 0.6s ease;
+      }
+
+      .kp-center-formula {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 64px;
+        font-weight: 600;
+        fill: var(--ink);
+        opacity: 0.1;
+        text-anchor: middle;
+        dominant-baseline: central;
+        transition: opacity 0.6s ease;
+      }
+
+      .kp-center-sub {
+        font-size: 36px;
+      }
+
+      .kp-center-caption {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        fill: var(--tan);
+        opacity: 0;
+        text-anchor: middle;
+        transition: opacity 0.6s ease 0.15s;
+      }
+
+      .kp-molecule-stage.is-complete .kp-center-halo {
+        opacity: 1;
+      }
+
+      .kp-molecule-stage.is-complete .kp-center-formula {
+        opacity: 1;
+      }
+
+      .kp-molecule-stage.is-complete .kp-center-caption {
+        opacity: 1;
+      }
+
+      /* Reason cards positioned beside atoms on desktop */
+      .kp-reason-card {
+        position: absolute;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.45s ease, transform 0.45s ease;
+        pointer-events: auto;
+      }
+
+      .kp-reason-card.is-current {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .kp-reason-card.is-dimmed {
+        opacity: 0.72;
+        transform: translateY(0);
+      }
+
+      .kp-molecule-stage.is-complete .kp-reason-card {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .kp-reason-title {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(17px, 1.85vw, 27px);
+        font-weight: 600;
+        line-height: 1.15;
+        color: var(--ink);
+        margin-bottom: 5px;
+      }
+
+      .kp-reason-desc {
+        font-size: clamp(11.5px, 1.05vw, 14.5px);
+        line-height: 1.48;
+        color: var(--muted);
+      }
+
+      /* Desktop coordinates matched to 1100x700 pentagon */
+      .kp-reason-card[data-pos='0'] {
+        left: 55.2%;
+        top: 10%;
+        width: 36%;
+        text-align: left;
+      }
+
+      .kp-reason-card[data-pos='1'] {
+        left: 73.4%;
+        top: 37%;
+        width: 25.5%;
+        text-align: left;
+      }
+
+      .kp-reason-card[data-pos='2'] {
+        left: 66.5%;
+        top: 70%;
+        width: 32%;
+        text-align: left;
+      }
+
+      .kp-reason-card[data-pos='3'] {
+        right: 66.5%;
+        top: 70%;
+        width: 32%;
+        text-align: right;
+      }
+
+      .kp-reason-card[data-pos='4'] {
+        right: 73.4%;
+        top: 37%;
+        width: 25.5%;
+        text-align: right;
+      }
+
+      .kp-mobile-panel {
+        display: none;
+      }
+
+      @media (max-width: 859px) {
+        .kp-molecule-stage {
+          aspect-ratio: 640 / 600;
+          max-width: 440px;
+        }
+
+        .kp-reason-card {
+          display: none;
+        }
+
+        .kp-mobile-panel {
+          display: block;
+          margin-top: 20px;
+          border-left: 2px solid var(--tan);
+          padding: 4px 0 4px 16px;
+          min-height: 92px;
+        }
+
+        .kp-mobile-title {
+          font-family: 'Cormorant Garamond', Georgia, serif;
+          font-size: 24px;
+          font-weight: 600;
+          line-height: 1.15;
+          color: var(--ink);
+          margin-bottom: 6px;
+        }
+
+        .kp-mobile-desc {
+          font-size: 14px;
+          line-height: 1.55;
+          color: var(--muted);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .kp-pause-btn {
+          display: none;
+        }
+
+        .kp-molecule-stage,
+        .kp-bond-line,
+        .kp-atom-circle,
+        .kp-atom-symbol,
+        .kp-center-halo,
+        .kp-center-formula,
+        .kp-center-caption,
+        .kp-reason-card {
+          transition: none !important;
+        }
+
+        .kp-atom-pulse {
+          animation: none !important;
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="kp-why-section" aria-labelledby="kp-why-heading">
+      <div class="kp-why-inner">
+        <div class="kp-why-header">
+          <div class="kp-why-header-copy">
+            <span class="kp-eyebrow">Why Krittik Pharma</span>
+            <h1 id="kp-why-heading" class="kp-heading">Built on Quality. Driven by Reliability.</h1>
+            <p class="kp-intro">
+              Every partnership is grounded in regulatory diligence, transparent communication, and
+              dependable supply execution.
+            </p>
+          </div>
+          <button type="button" class="kp-pause-btn" id="kp-pause-btn" aria-pressed="false">
+            Pause
+          </button>
+        </div>
+
+        <div class="kp-molecule-stage" id="kp-molecule-stage">
+          <svg
+            id="kp-molecule-svg"
+            class="kp-molecule-svg"
+            viewBox="0 0 1100 700"
+            role="img"
+            aria-label="Pentagonal molecular ring diagram illustrating Krittik Pharma's five interdependent pillars: Reliable Sourcing Network, Quality-Focused Supply, Strong Manufacturer Relationships, Domestic and International Capabilities, and Commitment to Transparency."
+          ></svg>
+          <div id="kp-cards-layer"></div>
+        </div>
+
+        <div class="kp-mobile-panel" id="kp-mobile-panel" aria-live="polite">
+          <div class="kp-mobile-title" id="kp-mobile-title"></div>
+          <div class="kp-mobile-desc" id="kp-mobile-desc"></div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        const HOLD = 1800;
+        const REACH = 650;
+        const COMPLETE_HOLD = 3500;
+        const FADE_OUT = 500;
+
+        const ATOMS_DATA = [
+          {
+            symbol: 'So',
+            title: 'Reliable Sourcing Network',
+            description:
+              'Established procurement channels across India connecting buyers with dependable manufacturers.',
+            bondType: 'single',
+          },
+          {
+            symbol: 'Qa',
+            title: 'Quality-Focused Supply',
+            description:
+              'Collaboration with GMP-certified facilities approved by leading health authorities such as US-FDA and WHO.',
+            bondType: 'double',
+          },
+          {
+            symbol: 'Pt',
+            title: 'Strong Manufacturer Relationships',
+            description:
+              'Long-term partnerships built on professionalism, consistency, and shared quality standards.',
+            bondType: 'single',
+          },
+          {
+            symbol: 'Gx',
+            title: 'Domestic & International Capabilities',
+            description:
+              'Integrated trading, indenting, import, export, and Point-to-Point supply coordination across markets.',
+            bondType: 'double',
+          },
+          {
+            symbol: 'Tr',
+            title: 'Commitment to Transparency',
+            description:
+              'Ethical business operations, clear communication, and reliable execution at every stage.',
+            bondType: 'single',
+          },
+        ];
+
+        const CENTER_X = 550;
+        const CENTER_Y = 375;
+        const RING_R = 210;
+        const ATOM_R = 38;
+        const BOND_GAP = 6;
+        const NS = 'http://www.w3.org/2000/svg';
+
+        const stage = document.getElementById('kp-molecule-stage');
+        const svg = document.getElementById('kp-molecule-svg');
+        const cardsLayer = document.getElementById('kp-cards-layer');
+        const pauseBtn = document.getElementById('kp-pause-btn');
+        const mobileTitle = document.getElementById('kp-mobile-title');
+        const mobileDesc = document.getElementById('kp-mobile-desc');
+
+        const coords = ATOMS_DATA.map((_, idx) => {
+          const angle = ((-90 + idx * 72) * Math.PI) / 180;
+          return {
+            x: CENTER_X + RING_R * Math.cos(angle),
+            y: CENTER_Y + RING_R * Math.sin(angle),
+          };
+        });
+
+        function createSvgEl(tag, attrs) {
+          const el = document.createElementNS(NS, tag);
+          for (const [k, v] of Object.entries(attrs)) {
+            el.setAttribute(k, String(v));
+          }
+          return el;
+        }
+
+        // Ghost pentagon
+        const ghostPoints = coords.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
+        svg.appendChild(createSvgEl('polygon', { points: ghostPoints, class: 'kp-ghost-ring' }));
+
+        // Center Kp5 group
+        const centerGroup = createSvgEl('g', {});
+        centerGroup.appendChild(
+          createSvgEl('circle', { cx: CENTER_X, cy: CENTER_Y, r: 84, class: 'kp-center-halo' })
+        );
+        const formula = createSvgEl('text', {
+          x: CENTER_X,
+          y: CENTER_Y - 4,
+          class: 'kp-center-formula',
+        });
+        formula.appendChild(document.createTextNode('Kp'));
+        const sub = createSvgEl('tspan', { dy: '14', class: 'kp-center-sub' });
+        sub.textContent = '5';
+        formula.appendChild(sub);
+        centerGroup.appendChild(formula);
+
+        const caption = createSvgEl('text', {
+          x: CENTER_X,
+          y: CENTER_Y + 46,
+          class: 'kp-center-caption',
+        });
+        caption.textContent = 'No weak bond';
+        centerGroup.appendChild(caption);
+        svg.appendChild(centerGroup);
+
+        // Bonds
+        const bondEls = [];
+        ATOMS_DATA.forEach((atom, i) => {
+          const p1 = coords[i];
+          const p2 = coords[(i + 1) % ATOMS_DATA.length];
+          const dx = p2.x - p1.x;
+          const dy = p2.y - p1.y;
+          const dist = Math.hypot(dx, dy);
+          const ux = dx / dist;
+          const uy = dy / dist;
+          const nx = -uy;
+          const ny = ux;
+          const trim = ATOM_R + BOND_GAP;
+          const x1 = p1.x + ux * trim;
+          const y1 = p1.y + uy * trim;
+          const x2 = p2.x - ux * trim;
+          const y2 = p2.y - uy * trim;
+          const len = Math.hypot(x2 - x1, y2 - y1);
+
+          const offsets = atom.bondType === 'double' ? [-5, 5] : [0];
+          const lines = offsets.map((off) => {
+            const line = createSvgEl('line', {
+              x1: (x1 + nx * off).toFixed(2),
+              y1: (y1 + ny * off).toFixed(2),
+              x2: (x2 + nx * off).toFixed(2),
+              y2: (y2 + ny * off).toFixed(2),
+              class: 'kp-bond-line',
+              'stroke-dasharray': len.toFixed(2),
+              'stroke-dashoffset': len.toFixed(2),
+            });
+            line.dataset.length = len.toFixed(2);
+            svg.appendChild(line);
+            return line;
+          });
+          bondEls.push(lines);
+        });
+
+        // Atoms & DOM Cards
+        const atomGroups = [];
+        const cardEls = [];
+        ATOMS_DATA.forEach((atom, i) => {
+          const { x, y } = coords[i];
+          const g = createSvgEl('g', { class: 'kp-atom-group' });
+          g.appendChild(createSvgEl('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: ATOM_R, class: 'kp-atom-pulse' }));
+          g.appendChild(createSvgEl('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: ATOM_R, class: 'kp-atom-circle' }));
+          const sym = createSvgEl('text', { x: x.toFixed(2), y: y.toFixed(2), class: 'kp-atom-symbol' });
+          sym.textContent = atom.symbol;
+          g.appendChild(sym);
+          svg.appendChild(g);
+          atomGroups.push(g);
+
+          const card = document.createElement('div');
+          card.className = 'kp-reason-card';
+          card.dataset.pos = String(i);
+          card.innerHTML = `<h2 class="kp-reason-title">${atom.title}</h2><p class="kp-reason-desc">${atom.description}</p>`;
+          cardsLayer.appendChild(card);
+          cardEls.push(card);
+        });
+
+        function updateViewBox() {
+          if (window.innerWidth < 860) {
+            svg.setAttribute('viewBox', '230 70 640 600');
+          } else {
+            svg.setAttribute('viewBox', '0 0 1100 700');
+          }
+        }
+        updateViewBox();
+        window.addEventListener('resize', updateViewBox);
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function setCompletedStatic() {
+          stage.classList.remove('is-fading');
+          stage.classList.add('is-complete');
+          atomGroups.forEach((g) => {
+            g.classList.remove('is-current');
+            g.classList.add('is-done');
+          });
+          bondEls.forEach((lines) => lines.forEach((l) => l.setAttribute('stroke-dashoffset', '0')));
+          cardEls.forEach((c) => {
+            c.classList.remove('is-dimmed');
+            c.classList.add('is-current');
+          });
+          mobileTitle.textContent = 'One compound. No weak bond.';
+          mobileDesc.textContent =
+            'Take any one of these away and the structure does not hold. Together, they make a supply line you can depend on.';
+        }
+
+        if (reduceMotion) {
+          setCompletedStatic();
+          return;
+        }
+
+        let paused = false;
+        let started = false;
+        let timerId = null;
+        let stepRemaining = 0;
+        let stepStartTime = 0;
+        let pendingFn = null;
+
+        function schedule(fn, delay) {
+          clearTimeout(timerId);
+          pendingFn = fn;
+          stepRemaining = delay;
+          stepStartTime = performance.now();
+          if (!paused) {
+            timerId = setTimeout(() => {
+              pendingFn = null;
+              fn();
+            }, delay);
+          }
+        }
+
+        function resetMolecule() {
+          stage.classList.remove('is-complete', 'is-fading');
+          atomGroups.forEach((g) => g.classList.remove('is-current', 'is-done'));
+          bondEls.forEach((lines) =>
+            lines.forEach((l) => {
+              l.style.transition = 'none';
+              l.setAttribute('stroke-dashoffset', l.dataset.length);
+              void l.getBoundingClientRect();
+              l.style.transition = '';
+            })
+          );
+          cardEls.forEach((c) => c.classList.remove('is-current', 'is-dimmed'));
+        }
+
+        function activateAtom(index) {
+          if (index > 0) {
+            atomGroups[index - 1].classList.remove('is-current');
+            atomGroups[index - 1].classList.add('is-done');
+            cardEls[index - 1].classList.remove('is-current');
+            cardEls[index - 1].classList.add('is-dimmed');
+          }
+          atomGroups[index].classList.add('is-current');
+          cardEls[index].classList.add('is-current');
+          mobileTitle.textContent = ATOMS_DATA[index].title;
+          mobileDesc.textContent = ATOMS_DATA[index].description;
+
+          schedule(() => drawBond(index), HOLD);
+        }
+
+        function drawBond(index) {
+          bondEls[index].forEach((l) => l.setAttribute('stroke-dashoffset', '0'));
+          if (index < ATOMS_DATA.length - 1) {
+            schedule(() => activateAtom(index + 1), REACH);
+          } else {
+            schedule(completeRing, REACH);
+          }
+        }
+
+        function completeRing() {
+          atomGroups[ATOMS_DATA.length - 1].classList.remove('is-current');
+          atomGroups[ATOMS_DATA.length - 1].classList.add('is-done');
+          stage.classList.add('is-complete');
+          mobileTitle.textContent = 'One compound. No weak bond.';
+          mobileDesc.textContent =
+            'Take any one of these away and the structure does not hold. Together, they make a supply line you can depend on.';
+
+          schedule(() => {
+            stage.classList.add('is-fading');
+            schedule(() => {
+              resetMolecule();
+              activateAtom(0);
+            }, FADE_OUT);
+          }, COMPLETE_HOLD);
+        }
+
+        pauseBtn.addEventListener('click', () => {
+          paused = !paused;
+          pauseBtn.setAttribute('aria-pressed', String(paused));
+          pauseBtn.textContent = paused ? 'Play' : 'Pause';
+
+          if (paused) {
+            clearTimeout(timerId);
+            stepRemaining = Math.max(0, stepRemaining - (performance.now() - stepStartTime));
+          } else if (pendingFn) {
+            const fn = pendingFn;
+            schedule(fn, stepRemaining);
+          }
+        });
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting) && !started) {
+              started = true;
+              observer.disconnect();
+              resetMolecule();
+              activateAtom(0);
+            }
+          },
+          { threshold: 0.35 }
+        );
+        observer.observe(stage);
+      })();
+    </script>
+  </body>
+</html>
