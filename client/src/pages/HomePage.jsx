@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   EASE_LUXURY,
   FadeUp,
@@ -491,17 +491,63 @@ export default function HomePage() {
                     {submitting ? 'Sending...' : 'Submit Enquiry'}
                   </button>
                 </div>
-                {submitStatus.text && (
-                  <div
-                    className="form-field full"
-                    style={{
-                      fontSize: '13.5px',
-                      color: submitStatus.type === 'error' ? '#8c2f2f' : 'var(--bronze)',
-                    }}
-                  >
-                    {submitStatus.text}
-                  </div>
-                )}
+                <AnimatePresence mode="wait">
+                  {submitStatus.text && submitStatus.type === 'success' && (
+                    <motion.div
+                      key="enquiry-success"
+                      className="form-field full enquiry-success-banner"
+                      role="status"
+                      aria-live="polite"
+                      initial={{ opacity: 0, y: 14, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                      transition={{ duration: 0.45, ease: EASE_LUXURY }}
+                    >
+                      <span className="enquiry-success-icon" aria-hidden="true">
+                        <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+                          <motion.circle
+                            cx="14"
+                            cy="14"
+                            r="12"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            initial={{ pathLength: 0, opacity: 0 }}
+                            animate={{ pathLength: 1, opacity: 1 }}
+                            transition={{ duration: 0.45, ease: EASE_LUXURY }}
+                          />
+                          <motion.path
+                            d="M8.5 14.5 L12.2 18.2 L19.5 10.5"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            initial={{ pathLength: 0 }}
+                            animate={{ pathLength: 1 }}
+                            transition={{ duration: 0.38, delay: 0.22, ease: EASE_LUXURY }}
+                          />
+                        </svg>
+                      </span>
+                      <div className="enquiry-success-copy">
+                        <strong>Thank you — Enquiry Received</strong>
+                        <span>{submitStatus.text}</span>
+                      </div>
+                    </motion.div>
+                  )}
+
+                  {submitStatus.text && submitStatus.type === 'error' && (
+                    <motion.div
+                      key="enquiry-error"
+                      className="form-field full enquiry-error-banner"
+                      role="alert"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.3, ease: EASE_LUXURY }}
+                    >
+                      {submitStatus.text}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </form>
             </div>
 
