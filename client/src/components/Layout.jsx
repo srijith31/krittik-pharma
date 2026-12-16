@@ -81,7 +81,19 @@ export function FloatingHeader({ theme = 'light', toggleTheme }) {
   return (
     <>
       <header className={`floating-header ${headerToneClass}`}>
-        <div className="container header-row">
+        <div className="container">
+          <div className="header-contact-bar">
+            <a href="mailto:sales@krittikpharma.com" className="header-contact-link">
+              sales@krittikpharma.com
+            </a>
+            <span className="header-contact-sep" aria-hidden="true">
+              |
+            </span>
+            <a href="tel:+919502913132" className="header-contact-link">
+              +91 9502913132
+            </a>
+          </div>
+          <div className="header-row">
           <KrittikLogo light={(!useSolidHeader && hasDarkHero) || theme === 'dark'} />
 
           <nav className="desktop-nav" aria-label="Main navigation">
@@ -139,6 +151,7 @@ export function FloatingHeader({ theme = 'light', toggleTheme }) {
             >
               Menu
             </button>
+          </div>
           </div>
         </div>
       </header>
