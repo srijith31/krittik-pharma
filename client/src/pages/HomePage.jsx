@@ -68,7 +68,7 @@ const PORTFOLIO_CATEGORIES = [
     to: '/intermediates',
   },
   {
-    tag: 'Controlled Release',
+    tag: 'Pellets',
     title: 'Pellets',
     desc: 'Top-tier sustained, enteric, and immediate-release pharmaceutical pellets.',
     image: '/images/pellets-capsules.png',

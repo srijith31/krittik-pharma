@@ -13,14 +13,13 @@ const PRODUCT_CARDS = [
   },
   {
     tag: 'Specialty & Intermediates',
-    title: 'Speciality Chemicals & INT',
+    title: 'Intermediates & Speciality Chemicals',
     desc: 'Reliable pharmaceutical intermediates and specialty chemicals for global formulation and synthesis.',
     to: '/intermediates',
     image: '/images/intermediates-capsules.png',
-    alt: 'Speciality Chemicals & Intermediates',
+    alt: 'Intermediates & Speciality Chemicals',
   },
   {
-    tag: 'Controlled Release',
     title: 'Pellets',
     desc: 'Sustained-release, enteric-coated, immediate-release, and combination pharmaceutical pellets.',
     to: '/pellets',
@@ -57,7 +56,7 @@ export default function ProductsPage() {
                   <img src={card.image} alt={card.alt} loading="lazy" />
                   <div className="portfolio-card-overlay" />
                   <div className="portfolio-card-content">
-                    <span className="portfolio-bronze-tag">{card.tag}</span>
+                    {card.tag && <span className="portfolio-bronze-tag">{card.tag}</span>}
                     <h2 className="portfolio-card-title">{card.title}</h2>
                     <p className="portfolio-card-desc" style={{ marginBottom: '14px' }}>
                       {card.desc}
