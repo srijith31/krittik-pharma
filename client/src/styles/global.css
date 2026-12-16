@@ -1539,8 +1539,34 @@ img {
 
 .world-india-highlight {
   stroke: rgba(255, 255, 255, 0.92);
-  stroke-width: 1.4;
+  stroke-width: 1.2;
   stroke-linejoin: round;
+}
+
+.world-country {
+  stroke: rgba(255, 255, 255, 0.65);
+  stroke-width: 0.55;
+  stroke-linejoin: round;
+}
+
+.world-tone-sand {
+  fill: rgba(216, 194, 158, 0.85);
+}
+
+.world-tone-sage {
+  fill: rgba(178, 196, 182, 0.82);
+}
+
+.world-tone-taupe {
+  fill: rgba(202, 182, 156, 0.85);
+}
+
+.world-tone-ochre {
+  fill: rgba(220, 188, 140, 0.85);
+}
+
+.world-tone-teal {
+  fill: rgba(164, 188, 182, 0.8);
 }
 
 .india-map-grid line {
@@ -1718,6 +1744,21 @@ img {
 
 [data-theme='dark'] .world-continent-europe,
 [data-theme='dark'] .world-continent-oceania {
+  fill: rgba(78, 114, 110, 0.45);
+}
+
+[data-theme='dark'] .world-country {
+  stroke: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='dark'] .world-tone-sand,
+[data-theme='dark'] .world-tone-taupe,
+[data-theme='dark'] .world-tone-ochre {
+  fill: rgba(130, 108, 86, 0.5);
+}
+
+[data-theme='dark'] .world-tone-sage,
+[data-theme='dark'] .world-tone-teal {
   fill: rgba(78, 114, 110, 0.45);
 }
 
