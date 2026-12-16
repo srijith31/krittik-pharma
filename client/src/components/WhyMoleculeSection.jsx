@@ -44,7 +44,7 @@ const ATOMS_DATA = [
 ];
 
 const CENTER_X = 550;
-const CENTER_Y = 375;
+const CENTER_Y = 300;
 const RING_R = 210;
 const ATOM_R = 38;
 const BOND_GAP = 6;
@@ -258,7 +258,7 @@ export default function WhyMoleculeSection() {
         >
           <svg
             className="kp-molecule-svg"
-            viewBox={isMobileView ? '230 70 640 600' : '0 0 1100 700'}
+            viewBox={isMobileView ? '230 20 640 520' : '0 0 1100 560'}
             role="img"
             aria-label="Pentagonal molecular ring diagram illustrating Krittik Pharma's five interdependent pillars: Reliable Sourcing Network, Quality-Focused Supply, Strong Manufacturer Relationships, Domestic and International Capabilities, and Commitment to Transparency."
           >
