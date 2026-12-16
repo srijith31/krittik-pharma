@@ -68,6 +68,13 @@ const PORTFOLIO_CATEGORIES = [
     image: '/images/pellets-capsules.png',
     to: '/pellets',
   },
+  {
+    tag: 'Combinations',
+    title: 'Combination Products',
+    desc: 'Blended and multi-ingredient pharmaceutical pellets and capsule formulations.',
+    image: '/images/intermediates-capsules.png',
+    to: '/pellets#combinations',
+  },
 ];
 
 const WHY_POINTS = [
@@ -314,20 +321,36 @@ export default function HomePage() {
               </Link>
             </FadeUp>
           </div>
-          <div className="portfolio-grid">
-            {PORTFOLIO_CATEGORIES.map((item) => (
-              <Link key={item.title} to={item.to} className="portfolio-card">
-                <img src={item.image} alt={item.title} loading="lazy" />
-                <div className="portfolio-card-overlay" />
-                <div className="portfolio-card-content">
-                  <span className="portfolio-bronze-tag">{item.tag}</span>
-                  <h3 className="portfolio-card-title">{item.title}</h3>
-                  <p className="portfolio-card-desc">{item.desc}</p>
-                  <span className="portfolio-hover-arrow">
-                    Explore <span className="arrow-glyph">→</span>
-                  </span>
-                </div>
-              </Link>
+        </div>
+
+        <div className="portfolio-marquee-viewport">
+          <div className="portfolio-marquee-track">
+            {[0, 1].map((dupIndex) => (
+              <div
+                key={dupIndex}
+                className="portfolio-marquee-set"
+                aria-hidden={dupIndex === 1 ? 'true' : undefined}
+              >
+                {PORTFOLIO_CATEGORIES.map((item) => (
+                  <Link
+                    key={`${dupIndex}-${item.title}`}
+                    to={item.to}
+                    tabIndex={dupIndex === 1 ? -1 : undefined}
+                    className="portfolio-card portfolio-marquee-card"
+                  >
+                    <img src={item.image} alt={item.title} loading="lazy" />
+                    <div className="portfolio-card-overlay" />
+                    <div className="portfolio-card-content">
+                      <span className="portfolio-bronze-tag">{item.tag}</span>
+                      <h3 className="portfolio-card-title">{item.title}</h3>
+                      <p className="portfolio-card-desc">{item.desc}</p>
+                      <span className="portfolio-hover-arrow">
+                        Explore <span className="arrow-glyph">→</span>
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             ))}
           </div>
         </div>

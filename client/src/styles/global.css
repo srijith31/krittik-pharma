@@ -1023,7 +1023,7 @@ img {
 .portfolio-marquee-track {
   display: flex;
   width: max-content;
-  animation: portfolioMarquee 48s linear infinite;
+  animation: portfolioMarquee 32s linear infinite;
   will-change: transform;
 }
 

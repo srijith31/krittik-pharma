@@ -74,7 +74,11 @@ export default function CatalogSection({
   };
 
   return (
-    <section className={grayBg ? 'catalogue-section-alt' : 'catalogue-page-wrap'}>
+    <section
+      id={category}
+      className={grayBg ? 'catalogue-section-alt' : 'catalogue-page-wrap'}
+      style={{ scrollMarginTop: '96px' }}
+    >
       <div className="container">
         <div className="catalogue-header">
           <FadeUp>
