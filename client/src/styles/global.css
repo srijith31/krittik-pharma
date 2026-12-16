@@ -1943,6 +1943,34 @@ img {
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
 }
 
+[data-theme='dark'] .floating-header.over-light-hero {
+  background-color: rgba(24, 20, 17, 0.28);
+  color: #f5efe6;
+}
+
+[data-theme='dark'] .hero-cinematic.hero-light {
+  background-color: #1b1714;
+  color: #f5efe6;
+}
+
+[data-theme='dark'] .hero-cinematic.hero-light .hero-warm-overlay {
+  background: linear-gradient(
+    95deg,
+    rgba(24, 20, 17, 0.88) 0%,
+    rgba(24, 20, 17, 0.68) 45%,
+    rgba(24, 20, 17, 0.36) 75%,
+    rgba(24, 20, 17, 0.22) 100%
+  );
+}
+
+[data-theme='dark'] .hero-cinematic.hero-light .hero-scroll-indicator {
+  color: rgba(245, 239, 230, 0.78);
+}
+
+[data-theme='dark'] .hero-cinematic.hero-light .scroll-line-track {
+  background: rgba(245, 239, 230, 0.28);
+}
+
 [data-theme='dark'] .btn-primary {
   background-color: #c49268;
   border-color: #c49268;
