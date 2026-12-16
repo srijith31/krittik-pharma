@@ -117,6 +117,7 @@ const WEEKLY_HOURS = [
 
 export default function HomePage() {
   const [videoFailed, setVideoFailed] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [hoursOpen, setHoursOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -173,8 +174,12 @@ export default function HomePage() {
               loop
               playsInline
               preload="auto"
-              poster="/images/hero-pharma-facility.png"
+              onCanPlay={() => setVideoReady(true)}
               onError={() => setVideoFailed(true)}
+              style={{
+                opacity: videoReady ? 1 : 0,
+                transition: 'opacity 0.6s ease',
+              }}
             >
               <source src="/videos/hero-bg.mp4" type="video/mp4" />
             </video>
