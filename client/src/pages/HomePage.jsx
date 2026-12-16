@@ -400,6 +400,20 @@ export default function HomePage() {
               </div>
 
               <div>
+                <div className="contact-label">LinkedIn</div>
+                <div className="contact-value">
+                  <a
+                    href="https://www.linkedin.com/company/krittik-pharma"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                  >
+                    linkedin.com/company/krittik-pharma
+                  </a>
+                </div>
+              </div>
+
+              <div>
                 <div className="contact-label">Business Hours</div>
                 <button
                   type="button"

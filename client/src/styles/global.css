@@ -231,6 +231,12 @@ img {
   transition: opacity 0.2s ease, color 0.2s ease;
 }
 
+.header-linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 .header-contact-link:hover {
   opacity: 1;
   color: var(--bronze);
