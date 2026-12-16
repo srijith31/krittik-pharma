@@ -12,21 +12,67 @@ const NAV_ITEMS = [
 ];
 
 export function KrittikLogo({ light = false }) {
+  const titleColor = light ? '#34C0B8' : '#00807A';
+  const subColor = light ? '#F7F4ED' : '#2E2622';
+  const lineColor = '#E2A420';
+
   return (
-    <Link to="/" className="brand-mark" aria-label="Krittik Pharma Private Limited Home">
+    <Link
+      to="/"
+      className="brand-mark"
+      aria-label="Krittik Pharma Private Limited Home"
+      style={{ display: 'inline-flex', alignItems: 'center', gap: '12px' }}
+    >
       <img
-        src="/images/krittik-logo.png"
-        alt="Krittik Pharma Private Limited"
+        src="/images/krittik-emblem.png"
+        alt="Krittik Pharma emblem"
         style={{
-          height: '44px',
+          height: '46px',
           width: 'auto',
           objectFit: 'contain',
-          filter: light
-            ? 'brightness(1.22) drop-shadow(0 2px 10px rgba(247, 244, 237, 0.45))'
-            : 'none',
+          filter: light ? 'brightness(1.18) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35))' : 'none',
           transition: 'filter 0.3s ease',
+          flexShrink: 0,
         }}
       />
+      <div style={{ display: 'inline-flex', flexDirection: 'column', lineHeight: 1 }}>
+        <span
+          style={{
+            fontFamily: "'Cormorant Garamond', Georgia, serif",
+            fontSize: '31px',
+            fontWeight: 700,
+            color: titleColor,
+            letterSpacing: '0.01em',
+            lineHeight: 0.9,
+            transition: 'color 0.3s ease',
+          }}
+        >
+          Krittik
+        </span>
+        <span
+          style={{
+            display: 'block',
+            height: '1.5px',
+            width: '100%',
+            backgroundColor: lineColor,
+            margin: '4px 0 4px',
+          }}
+        />
+        <span
+          style={{
+            fontFamily: "'Cormorant Garamond', Georgia, serif",
+            fontSize: '12px',
+            fontWeight: 700,
+            color: subColor,
+            letterSpacing: '0.9px',
+            textTransform: 'uppercase',
+            whiteSpace: 'nowrap',
+            transition: 'color 0.3s ease',
+          }}
+        >
+          PHARMA PRIVATE LIMITED
+        </span>
+      </div>
     </Link>
   );
 }
