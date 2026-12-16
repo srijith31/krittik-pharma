@@ -37,7 +37,7 @@ export default function CredTextRevealSection() {
 
         gsap.fromTo(
           words,
-          { opacity: 0.3 },
+          { opacity: 0.36 },
           {
             opacity: 1,
             stagger: 0.06,
@@ -71,14 +71,19 @@ export default function CredTextRevealSection() {
           {STATEMENT_BLOCKS.map((block) => {
             const words = block.text.split(' ');
             return (
-              <p key={block.id} className={block.className}>
-                {words.map((word, wIdx) => (
-                  <React.Fragment key={`${block.id}-${wIdx}`}>
-                    <span className="cred-word js-cred-word">{word}</span>
-                    {wIdx < words.length - 1 ? ' ' : ''}
-                  </React.Fragment>
-                ))}
-              </p>
+              <React.Fragment key={block.id}>
+                {block.id === 'closing' && (
+                  <div className="cred-reveal-divider" aria-hidden="true" />
+                )}
+                <p className={block.className}>
+                  {words.map((word, wIdx) => (
+                    <React.Fragment key={`${block.id}-${wIdx}`}>
+                      <span className="cred-word js-cred-word">{word}</span>
+                      {wIdx < words.length - 1 ? ' ' : ''}
+                    </React.Fragment>
+                  ))}
+                </p>
+              </React.Fragment>
             );
           })}
         </div>

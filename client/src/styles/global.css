@@ -1263,8 +1263,12 @@ img {
 /* CRED-style Scroll Text Reveal Section */
 .cred-reveal-section {
   background-color: var(--cream);
-  padding: clamp(52px, 6vw, 80px) 0;
+  padding: clamp(36px, 4vw, 52px) 0 clamp(28px, 3vw, 38px);
   border-top: 1px solid var(--border-sand);
+}
+
+.cred-reveal-section + .contact-editorial-section {
+  padding-top: 38px;
 }
 
 .cred-reveal-inner {
@@ -1274,46 +1278,58 @@ img {
 }
 
 .cred-reveal-eyebrow {
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .cred-reveal-lead {
   font-family: var(--font-display);
-  font-size: clamp(34px, 4.6vw, 58px);
+  font-size: clamp(32px, 4.2vw, 54px);
   font-weight: 600;
   line-height: 1.14;
   letter-spacing: -0.015em;
   color: var(--dark-brown);
-  margin: 0 auto 24px;
+  margin: 0 auto 18px;
   text-wrap: balance;
 }
 
 .cred-reveal-body {
   font-family: var(--font-display);
-  font-size: clamp(22px, 2.5vw, 32px);
+  font-size: clamp(21px, 2.4vw, 30px);
   font-weight: 500;
   line-height: 1.42;
   letter-spacing: -0.005em;
   color: var(--dark-brown);
-  max-width: 820px;
-  margin: 0 auto 30px;
+  max-width: 850px;
+  margin: 0 auto 22px;
   text-wrap: balance;
+}
+
+.cred-reveal-divider {
+  width: 48px;
+  height: 1px;
+  background-color: var(--bronze);
+  opacity: 0.55;
+  margin: 0 auto 18px;
 }
 
 .cred-reveal-closing {
   font-family: var(--font-display);
-  font-size: clamp(20px, 2.2vw, 28px);
+  font-size: clamp(20px, 2.1vw, 27px);
   font-weight: 600;
   line-height: 1.38;
-  color: var(--bronze);
+  color: #8c623d;
   max-width: 780px;
   margin: 0 auto;
   text-wrap: balance;
 }
 
+[data-theme='dark'] .cred-reveal-closing {
+  color: #c49268;
+}
+
 .cred-word {
   display: inline;
-  opacity: 0.3;
+  opacity: 0.36;
   will-change: opacity;
 }
 
