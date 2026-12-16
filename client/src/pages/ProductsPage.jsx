@@ -12,7 +12,7 @@ const PRODUCT_CARDS = [
     alt: "Active Pharmaceutical Ingredients (API's)",
   },
   {
-    tag: 'Specialty & Intermediates',
+    tag: 'Intermediates & Speciality Chemicals',
     title: 'Intermediates & Speciality Chemicals',
     desc: 'Reliable pharmaceutical intermediates and specialty chemicals for global formulation and synthesis.',
     to: '/intermediates',
@@ -20,6 +20,7 @@ const PRODUCT_CARDS = [
     alt: 'Intermediates & Speciality Chemicals',
   },
   {
+    tag: 'Pellets',
     title: 'Pellets',
     desc: 'Sustained-release, enteric-coated, immediate-release, and combination pharmaceutical pellets.',
     to: '/pellets',
