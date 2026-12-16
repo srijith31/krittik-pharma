@@ -198,6 +198,11 @@ img {
   color: var(--cream);
 }
 
+.floating-header.over-light-hero {
+  background-color: rgba(247, 240, 228, 0.12);
+  color: var(--dark-brown);
+}
+
 .floating-header.scrolled {
   background-color: rgba(247, 244, 237, 0.92);
   backdrop-filter: blur(14px);
@@ -347,10 +352,47 @@ img {
   filter: sepia(14%) saturate(0.92) contrast(1.04);
 }
 
-.hero-poster-fallback {
+.hero-poster-fallback,
+.hero-bg-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: right center;
+}
+
+.hero-cinematic.hero-light {
+  background-color: var(--beige);
+  color: var(--dark-brown);
+}
+
+.hero-cinematic.hero-light .hero-warm-overlay {
+  background: linear-gradient(
+    95deg,
+    rgba(247, 240, 228, 0.86) 0%,
+    rgba(247, 240, 228, 0.58) 42%,
+    rgba(247, 240, 228, 0.1) 70%,
+    rgba(247, 240, 228, 0) 100%
+  );
+}
+
+.hero-cinematic.hero-light .hero-eyebrow {
+  color: var(--bronze);
+}
+
+.hero-cinematic.hero-light .hero-headline {
+  color: var(--dark-brown);
+}
+
+.hero-cinematic.hero-light .hero-subcopy {
+  color: var(--text-secondary);
+}
+
+.hero-cinematic.hero-light .hero-scroll-indicator {
+  color: rgba(60, 48, 40, 0.72);
+}
+
+.hero-cinematic.hero-light .scroll-line-track {
+  background: rgba(60, 48, 40, 0.22);
 }
 
 .hero-warm-overlay {

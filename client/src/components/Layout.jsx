@@ -39,9 +39,9 @@ export function FloatingHeader({ theme = 'light', toggleTheme }) {
   const navigate = useNavigate();
 
   const hasDarkHero =
-    location.pathname === '/' ||
     location.pathname === '/about-us' ||
     location.pathname === '/services';
+  const hasLightHero = location.pathname === '/';
 
   useEffect(() => {
     const onScroll = () => {
@@ -56,7 +56,12 @@ export function FloatingHeader({ theme = 'light', toggleTheme }) {
     setDrawerOpen(false);
   }, [location.pathname]);
 
-  const useSolidHeader = scrolled || !hasDarkHero;
+  const useSolidHeader = scrolled || (!hasDarkHero && !hasLightHero);
+  const headerToneClass = useSolidHeader
+    ? 'scrolled'
+    : hasDarkHero
+      ? 'over-hero'
+      : 'over-light-hero';
 
   const handleNavClick = (e, item) => {
     if (item.to === '/#contact') {
@@ -75,9 +80,9 @@ export function FloatingHeader({ theme = 'light', toggleTheme }) {
 
   return (
     <>
-      <header className={`floating-header ${useSolidHeader ? 'scrolled' : 'over-hero'}`}>
+      <header className={`floating-header ${headerToneClass}`}>
         <div className="container header-row">
-          <KrittikLogo light={!useSolidHeader || theme === 'dark'} />
+          <KrittikLogo light={(!useSolidHeader && hasDarkHero) || theme === 'dark'} />
 
           <nav className="desktop-nav" aria-label="Main navigation">
             {NAV_ITEMS.map((item) =>

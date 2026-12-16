@@ -116,8 +116,6 @@ const WEEKLY_HOURS = [
 ];
 
 export default function HomePage() {
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
   const [hoursOpen, setHoursOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -159,37 +157,18 @@ export default function HomePage() {
   return (
     <>
       {/* 1. CINEMATIC HERO SECTION */}
-      <section className="hero-cinematic">
+      <section className="hero-cinematic hero-light">
         <motion.div
           className="hero-media-layer"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.1, ease: EASE_LUXURY }}
         >
-          {!videoFailed ? (
-            <video
-              className="hero-video"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              onCanPlay={() => setVideoReady(true)}
-              onError={() => setVideoFailed(true)}
-              style={{
-                opacity: videoReady ? 1 : 0,
-                transition: 'opacity 0.6s ease',
-              }}
-            >
-              <source src="/videos/hero-bg.mp4" type="video/mp4" />
-            </video>
-          ) : (
-            <img
-              src="/images/hero-pharma-facility.png"
-              alt="Pharmaceutical manufacturing facility"
-              className="hero-poster-fallback"
-            />
-          )}
+          <img
+            src="/images/hero-pharma-bg.jpg"
+            alt="Pharmaceutical raw materials, capsules, and molecular structures"
+            className="hero-bg-image"
+          />
         </motion.div>
 
         <div className="hero-warm-overlay" />
@@ -244,10 +223,10 @@ export default function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.72, ease: EASE_LUXURY }}
             >
-              <a href="#capabilities" className="btn-light">
+              <a href="#capabilities" className="btn-primary">
                 Explore Our Capabilities
               </a>
-              <a href="#contact" className="btn-outline-light">
+              <a href="#contact" className="btn-outline-dark">
                 Get In Touch
               </a>
             </motion.div>
