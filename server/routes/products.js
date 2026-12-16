@@ -36,8 +36,8 @@ const CATALOG_CONFIG = {
     columns: [
       { header: 'S.NO', key: 'sno', width: 45 },
       { header: 'CAS NO', key: 'casNo', width: 95 },
-      { header: 'NAME OF THE PRODUCT', key: 'name', width: 225 },
-      { header: 'PURPOSE', key: 'purpose', width: 140 },
+      { header: 'INTERMEDIATES', key: 'name', width: 225 },
+      { header: 'API', key: 'purpose', width: 140 },
     ],
   },
   pellets: {
@@ -86,13 +86,20 @@ router.get('/:category', async (req, res) => {
 
     const page = Math.max(1, parseInt(req.query.page, 10) || 1);
     const limit = Math.max(1, parseInt(req.query.limit, 10) || config.defaultLimit);
+    const query = String(req.query.q || '').trim().toLowerCase();
 
     const allItems = await fetchCatalogItems(category);
-    const totalItems = allItems.length;
+    const filteredItems = query
+      ? allItems.filter((item) =>
+          Object.values(item).some((val) => String(val ?? '').toLowerCase().includes(query))
+        )
+      : allItems;
+
+    const totalItems = filteredItems.length;
     const totalPages = Math.max(1, Math.ceil(totalItems / limit));
     const safePage = Math.min(page, totalPages);
     const start = (safePage - 1) * limit;
-    const items = allItems.slice(start, start + limit);
+    const items = filteredItems.slice(start, start + limit);
 
     res.json({
       category,

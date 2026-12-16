@@ -2,10 +2,10 @@ import React from 'react';
 import CatalogSection from '../components/CatalogSection';
 
 const COLUMNS = [
-  { header: 'S.NO', key: 'sno', width: '52px' },
-  { header: 'CAS NO', key: 'casNo', width: '115px' },
-  { header: 'NAME OF THE PRODUCT', key: 'name' },
-  { header: 'PURPOSE', key: 'purpose', width: '175px' },
+  { header: 'S.NO', key: 'sno', width: '56px' },
+  { header: 'CAS NO', key: 'casNo', width: '125px' },
+  { header: 'INTERMEDIATES', key: 'name' },
+  { header: 'API', key: 'purpose', width: '210px' },
 ];
 
 export default function IntermediatesPage() {

@@ -19,19 +19,19 @@ export async function ensureSeeded(force = false) {
     CombinationProduct.countDocuments(),
   ]);
 
-  if (force || apiCount === 0) {
+  if (force || apiCount !== apiProducts.length) {
     await ApiProduct.deleteMany({});
     await ApiProduct.insertMany(apiProducts);
   }
-  if (force || intCount === 0) {
+  if (force || intCount !== intermediateProducts.length) {
     await IntermediateProduct.deleteMany({});
     await IntermediateProduct.insertMany(intermediateProducts);
   }
-  if (force || pelCount === 0) {
+  if (force || pelCount !== pelletProducts.length) {
     await PelletProduct.deleteMany({});
     await PelletProduct.insertMany(pelletProducts);
   }
-  if (force || combCount === 0) {
+  if (force || combCount !== combinationProducts.length) {
     await CombinationProduct.deleteMany({});
     await CombinationProduct.insertMany(combinationProducts);
   }

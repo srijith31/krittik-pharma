@@ -11,20 +11,37 @@ export default function CatalogSection({
   formatSno,
 }) {
   const [page, setPage] = useState(1);
+  const [searchInput, setSearchInput] = useState('');
+  const [query, setQuery] = useState('');
   const [data, setData] = useState({
     items: [],
     totalPages: 1,
+    totalItems: 0,
     page: 1,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      setPage(1);
+      setQuery(searchInput.trim());
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+
+  useEffect(() => {
     let active = true;
     setLoading(true);
     setError('');
 
-    fetch(`/api/products/${category}?page=${page}&limit=${limit}`)
+    const params = new URLSearchParams({
+      page: String(page),
+      limit: String(limit),
+    });
+    if (query) params.set('q', query);
+
+    fetch(`/api/products/${category}?${params.toString()}`)
       .then((res) => {
         if (!res.ok) throw new Error('Failed to load catalog');
         return res.json();
@@ -34,6 +51,7 @@ export default function CatalogSection({
           setData({
             items: json.items || [],
             totalPages: json.totalPages || 1,
+            totalItems: json.totalItems || 0,
             page: json.page || 1,
           });
           setLoading(false);
@@ -49,7 +67,7 @@ export default function CatalogSection({
     return () => {
       active = false;
     };
-  }, [category, page, limit]);
+  }, [category, page, limit, query]);
 
   const handleDownloadPdf = () => {
     window.open(`/api/products/${category}/pdf`, '_blank', 'noopener,noreferrer');
@@ -67,7 +85,24 @@ export default function CatalogSection({
             <LineReveal className="editorial-line" style={{ marginTop: '14px' }} />
           </FadeUp>
 
-          <FadeUp delay={0.1}>
+          <FadeUp delay={0.1} style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <input
+              type="search"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              placeholder="Search name, CAS no, or category..."
+              aria-label={`Search ${title}`}
+              style={{
+                backgroundColor: 'var(--white)',
+                border: '1px solid var(--sand)',
+                borderRadius: '999px',
+                padding: '11px 18px',
+                fontSize: '13px',
+                color: 'var(--dark-brown)',
+                minWidth: '250px',
+                outline: 'none',
+              }}
+            />
             <button type="button" className="btn-outline-dark" onClick={handleDownloadPdf}>
               <span>Download PDF</span>
               <span aria-hidden="true">↓</span>
@@ -75,8 +110,19 @@ export default function CatalogSection({
           </FadeUp>
         </div>
 
+        <div
+          style={{
+            fontSize: '12.5px',
+            color: 'var(--text-secondary)',
+            marginBottom: '14px',
+          }}
+        >
+          Showing <strong>{data.items.length}</strong> of <strong>{data.totalItems}</strong>{' '}
+          products{query ? ` matching "${query}"` : ''}
+        </div>
+
         <motion.div
-          key={`${category}-${page}`}
+          key={`${category}-${page}-${query}`}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: EASE_LUXURY }}
@@ -88,6 +134,10 @@ export default function CatalogSection({
             </div>
           ) : error ? (
             <div style={{ textAlign: 'center', padding: '36px', color: '#8c2f2f' }}>{error}</div>
+          ) : data.items.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '36px', color: 'var(--text-secondary)' }}>
+              No matching products found.
+            </div>
           ) : (
             <table className="catalogue-table">
               <thead>
@@ -101,7 +151,7 @@ export default function CatalogSection({
               </thead>
               <tbody>
                 {data.items.map((row) => (
-                  <tr key={row._id || row.sno}>
+                  <tr key={row._id || `${row.sno}-${row.name}`}>
                     {columns.map((col) => (
                       <td key={col.key}>
                         {col.key === 'sno' && formatSno ? formatSno(row[col.key]) : row[col.key]}
