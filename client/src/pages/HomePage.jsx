@@ -234,7 +234,7 @@ export default function HomePage() {
               <a href="#capabilities" className="btn-primary">
                 Explore Our Capabilities
               </a>
-              <a href="#contact" className="btn-outline-dark">
+              <a href="#contact" className="btn-primary">
                 Get In Touch
               </a>
             </motion.div>
