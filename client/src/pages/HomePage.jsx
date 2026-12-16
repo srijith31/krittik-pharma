@@ -9,6 +9,7 @@ import {
 } from '../components/MotionPrimitives';
 import ServicesTimelineSection from '../components/ServicesTimelineSection';
 import WhyMoleculeSection from '../components/WhyMoleculeSection';
+import CredTextRevealSection from '../components/CredTextRevealSection';
 
 const CAPABILITIES = [
   {
@@ -397,6 +398,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 6B. CRED-STYLE SCROLL TEXT REVEAL */}
+      <CredTextRevealSection />
 
       {/* 7. CONTACT SECTION */}
       <section id="contact" className="contact-editorial-section">
