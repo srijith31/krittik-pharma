@@ -22,7 +22,9 @@ export function KrittikLogo({ light = false }) {
           width: 'auto',
           objectFit: 'contain',
           display: 'block',
-          filter: light ? 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.28))' : 'none',
+          filter: light
+            ? 'contrast(1.06) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.28))'
+            : 'contrast(1.06)',
           transition: 'opacity 0.25s ease',
         }}
       />
