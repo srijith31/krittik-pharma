@@ -32,7 +32,7 @@ export function KrittikLogo({ light = false }) {
   );
 }
 
-export function FloatingHeader() {
+export function FloatingHeader({ theme = 'light', toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
@@ -77,7 +77,7 @@ export function FloatingHeader() {
     <>
       <header className={`floating-header ${useSolidHeader ? 'scrolled' : 'over-hero'}`}>
         <div className="container header-row">
-          <KrittikLogo light={!useSolidHeader} />
+          <KrittikLogo light={!useSolidHeader || theme === 'dark'} />
 
           <nav className="desktop-nav" aria-label="Main navigation">
             {NAV_ITEMS.map((item) =>
@@ -101,16 +101,40 @@ export function FloatingHeader() {
                 </NavLink>
               )
             )}
+            {toggleTheme && (
+              <button
+                type="button"
+                className="theme-toggle-btn"
+                onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              >
+                <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+                <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+              </button>
+            )}
           </nav>
 
-          <button
-            type="button"
-            className="mobile-toggle-btn"
-            aria-label="Open menu"
-            onClick={() => setDrawerOpen(true)}
-          >
-            Menu
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {toggleTheme && (
+              <button
+                type="button"
+                className="theme-toggle-btn mobile-only-theme"
+                onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              >
+                <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="mobile-toggle-btn"
+              aria-label="Open menu"
+              onClick={() => setDrawerOpen(true)}
+            >
+              Menu
+            </button>
+          </div>
         </div>
       </header>
 
@@ -252,10 +276,10 @@ export function LuxuryFooter() {
   );
 }
 
-export default function Layout({ children }) {
+export default function Layout({ children, theme = 'light', toggleTheme }) {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <FloatingHeader />
+      <FloatingHeader theme={theme} toggleTheme={toggleTheme} />
       <main style={{ flex: 1 }}>{children}</main>
       <LuxuryFooter />
     </div>

@@ -1839,3 +1839,183 @@ img {
     display: none;
   }
 }
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  opacity: 0.88;
+  transition: opacity 0.2s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-toggle-btn:hover {
+  opacity: 1;
+  background-color: var(--bronze);
+  border-color: var(--bronze);
+  color: #ffffff;
+}
+
+.mobile-only-theme {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .mobile-only-theme {
+    display: inline-flex;
+    padding: 7px 11px;
+  }
+}
+
+/* Explicit Light / Dark Mode Theme System */
+[data-theme='dark'] {
+  --cream: #1b1714;
+  --beige: #231e1a;
+  --sand: #5a4c40;
+  --dark-brown: #f5efe6;
+  --bronze: #c49268;
+  --white: #241f1b;
+  --text-secondary: #c2b4a6;
+  --dark-bg: #14110f;
+  --border-sand: rgba(196, 146, 104, 0.24);
+}
+
+[data-theme='dark'] body {
+  background-color: #1b1714;
+  color: #f5efe6;
+}
+
+[data-theme='dark'] .floating-header.scrolled {
+  background-color: rgba(27, 23, 20, 0.92);
+  color: #f5efe6;
+  border-bottom-color: rgba(196, 146, 104, 0.24);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .btn-primary {
+  background-color: #c49268;
+  border-color: #c49268;
+  color: #1b1714;
+}
+
+[data-theme='dark'] .btn-primary:hover {
+  background-color: #f5efe6;
+  border-color: #f5efe6;
+  color: #1b1714;
+}
+
+[data-theme='dark'] .btn-outline-dark {
+  color: #f5efe6;
+  border-color: rgba(196, 146, 104, 0.5);
+}
+
+[data-theme='dark'] .btn-outline-dark:hover {
+  background-color: #c49268;
+  border-color: #c49268;
+  color: #1b1714;
+}
+
+[data-theme='dark'] .capabilities-section {
+  background-color: #211c18;
+}
+
+[data-theme='dark'] .capabilities-eyebrow {
+  color: #c49268;
+}
+
+[data-theme='dark'] .capabilities-heading,
+[data-theme='dark'] .capability-title {
+  color: #f5efe6;
+}
+
+[data-theme='dark'] .capabilities-intro {
+  color: #c2b4a6;
+}
+
+[data-theme='dark'] .capability-card {
+  background-color: #2a241f;
+  border-color: rgba(196, 146, 104, 0.25);
+}
+
+[data-theme='dark'] .capability-card:hover {
+  border-color: #c49268;
+}
+
+[data-theme='dark'] .portfolio-section {
+  background-color: #1b1714;
+}
+
+[data-theme='light'] .kp-why-section {
+  --kp-bg: #f5f3ee;
+  --kp-ink: #2e2622;
+  --kp-muted: #6b5d52;
+  --kp-tan: #a67c52;
+  --kp-dot: rgba(46, 38, 34, 0.11);
+  --kp-ghost: rgba(166, 124, 82, 0.24);
+  --kp-halo: rgba(166, 124, 82, 0.14);
+}
+
+[data-theme='dark'] .kp-why-section {
+  --kp-bg: #231d19;
+  --kp-ink: #f5f3ee;
+  --kp-muted: #c2b4a6;
+  --kp-tan: #c49268;
+  --kp-dot: rgba(245, 243, 238, 0.08);
+  --kp-ghost: rgba(196, 146, 104, 0.3);
+  --kp-halo: rgba(196, 146, 104, 0.16);
+}
+
+[data-theme='dark'] .enquiry-card,
+[data-theme='dark'] .catalogue-panel,
+[data-theme='dark'] .hours-panel {
+  background-color: #241f1b;
+  border-color: rgba(196, 146, 104, 0.26);
+}
+
+[data-theme='dark'] .form-field input,
+[data-theme='dark'] .form-field textarea {
+  background-color: #1b1714;
+  border-color: rgba(196, 146, 104, 0.32);
+  color: #f5efe6;
+}
+
+[data-theme='dark'] .form-field input:focus,
+[data-theme='dark'] .form-field textarea:focus {
+  background-color: #14110f;
+  border-color: #c49268;
+}
+
+[data-theme='dark'] .whatsapp-editorial-btn {
+  background-color: #c49268;
+  color: #1b1714;
+}
+
+[data-theme='dark'] .whatsapp-editorial-btn:hover {
+  background-color: #f5efe6;
+  color: #1b1714;
+}
+
+[data-theme='dark'] .catalogue-table tbody tr:hover {
+  background-color: rgba(196, 146, 104, 0.08);
+}
+
+[data-theme='dark'] .page-nav-btn {
+  background-color: #241f1b;
+  border-color: rgba(196, 146, 104, 0.35);
+  color: #f5efe6;
+}
+
+[data-theme='dark'] .page-nav-btn:hover:not(:disabled) {
+  background-color: #c49268;
+  border-color: #c49268;
+  color: #1b1714;
+}
