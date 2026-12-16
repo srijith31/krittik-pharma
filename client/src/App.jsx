@@ -15,11 +15,20 @@ function ScrollHandler() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
-      const target = document.querySelector(hash);
-      if (target) {
-        setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 80);
-        return;
-      }
+      let attempts = 0;
+      const tryScroll = () => {
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        if (attempts < 16) {
+          attempts += 1;
+          timer = setTimeout(tryScroll, 50);
+        }
+      };
+      let timer = setTimeout(tryScroll, 60);
+      return () => clearTimeout(timer);
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);

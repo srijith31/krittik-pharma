@@ -1343,6 +1343,7 @@ img {
 .contact-editorial-section {
   background-color: var(--cream);
   padding: 64px 0;
+  scroll-margin-top: 96px;
 }
 
 .contact-editorial-grid {

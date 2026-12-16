@@ -68,10 +68,7 @@ export function FloatingHeader({ theme = 'light', toggleTheme }) {
       e.preventDefault();
       setDrawerOpen(false);
       if (location.pathname !== '/') {
-        navigate('/');
-        setTimeout(() => {
-          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-        }, 120);
+        navigate('/#contact');
       } else {
         document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
       }
