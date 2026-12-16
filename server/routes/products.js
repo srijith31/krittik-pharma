@@ -6,6 +6,7 @@ import {
   IntermediateProduct,
   PelletProduct,
   CombinationProduct,
+  DrugProduct,
 } from '../models/Catalog.js';
 import {
   apiProducts,
@@ -13,6 +14,7 @@ import {
   pelletProducts,
   combinationProducts,
 } from '../seed/catalogData.js';
+import { drugProducts } from '../seed/drugProductsData.js';
 
 const router = express.Router();
 
@@ -58,9 +60,19 @@ const CATALOG_CONFIG = {
     title: 'COMBINATION PRODUCTS',
     columns: [
       { header: 'S.NO', key: 'sno', width: 45 },
-      { header: 'PRODUCT NAME', key: 'name', width: 235 },
+      { header: 'PRODUCT NAME', key: 'name' , width: 235 },
       { header: 'STRENGTH (mg)', key: 'strengthMg', width: 125 },
       { header: 'FILL WEIGHT (mg)', key: 'fillWeightMg', width: 100 },
+    ],
+  },
+  'drug-products': {
+    model: DrugProduct,
+    fallback: drugProducts,
+    defaultLimit: 25,
+    title: 'LIST OF DRUG PRODUCTS',
+    columns: [
+      { header: 'S. No.', key: 'sno', width: 65 },
+      { header: 'Name of the Product', key: 'name', width: 440 },
     ],
   },
 };

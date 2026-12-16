@@ -26,7 +26,13 @@ const combinationProductSchema = new mongoose.Schema({
   fillWeightMg: { type: String, required: true },
 });
 
+const drugProductSchema = new mongoose.Schema({
+  sno: { type: Number, required: true },
+  name: { type: String, required: true },
+});
+
 export const ApiProduct = mongoose.model('ApiProduct', apiProductSchema);
 export const IntermediateProduct = mongoose.model('IntermediateProduct', intermediateProductSchema);
 export const PelletProduct = mongoose.model('PelletProduct', pelletProductSchema);
 export const CombinationProduct = mongoose.model('CombinationProduct', combinationProductSchema);
+export const DrugProduct = mongoose.model('DrugProduct', drugProductSchema);
