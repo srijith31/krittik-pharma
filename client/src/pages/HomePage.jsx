@@ -359,47 +359,7 @@ export default function HomePage() {
       {/* 5. WHY CHOOSE US - FIVE ATOMS, ONE COMPOUND */}
       <WhyMoleculeSection />
 
-      {/* 6. GLOBAL REACH SECTION */}
-      <section className="global-reach-section">
-        <motion.div
-          className="global-reach-bg"
-          initial={{ scale: 1.08 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 1.6, ease: EASE_LUXURY }}
-        >
-          <img
-            src="/images/service-import-port.png"
-            alt="International pharmaceutical cargo and port logistics"
-            loading="lazy"
-          />
-        </motion.div>
-        <div className="global-reach-overlay" />
-
-        <div className="container">
-          <div className="global-reach-inner">
-            <FadeUp>
-              <span className="eyebrow" style={{ color: 'var(--sand)' }}>
-                Global Logistics &amp; Trade
-              </span>
-              <h2 className="global-reach-heading">
-                Bridging Pharmaceutical Markets Across Borders.
-              </h2>
-            </FadeUp>
-            <FadeUp delay={0.14}>
-              <p className="global-reach-copy">
-                Connecting pharmaceutical manufacturers, suppliers, and markets through dependable
-                sourcing and global supply solutions.
-              </p>
-              <Link to="/services" className="btn-light">
-                Discover Our Trade Capabilities
-              </Link>
-            </FadeUp>
-          </div>
-        </div>
-      </section>
-
-      {/* 6B. CRED-STYLE SCROLL TEXT REVEAL */}
+      {/* 6. CRED-STYLE SCROLL TEXT REVEAL */}
       <CredTextRevealSection />
 
       {/* 7. CONTACT SECTION */}
