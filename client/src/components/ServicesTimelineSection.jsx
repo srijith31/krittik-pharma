@@ -3,9 +3,16 @@ import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
 import { EASE_LUXURY, FadeUp } from './MotionPrimitives';
 
+const SMOOTH_SPRING = {
+  type: 'spring',
+  stiffness: 115,
+  damping: 24,
+  mass: 0.9,
+};
+
 export default function ServicesTimelineSection({ services }) {
-  const timelineRef = useRef(null);
-  const inView = useInView(timelineRef, { once: true, amount: 0.1 });
+  const trackRef = useRef(null);
+  const trackInView = useInView(trackRef, { once: true, amount: 0.08 });
 
   return (
     <section id="capabilities" className="capabilities-section services-timeline-section">
@@ -28,38 +35,39 @@ export default function ServicesTimelineSection({ services }) {
           </FadeUp>
         </div>
 
-        <div ref={timelineRef} className="services-timeline">
+        <div ref={trackRef} className="services-timeline">
           {/* Central progressive vertical line */}
           <div className="services-timeline-track" aria-hidden="true">
             <motion.div
               className="services-timeline-line"
               initial={{ scaleY: 0 }}
-              animate={inView ? { scaleY: 1 } : { scaleY: 0 }}
-              transition={{ duration: 1.35, ease: EASE_LUXURY }}
+              animate={trackInView ? { scaleY: 1 } : { scaleY: 0 }}
+              transition={{ duration: 1.2, ease: EASE_LUXURY }}
             />
           </div>
 
           <div className="services-timeline-items">
             {services.map((service, index) => {
               const isLeft = index % 2 === 0;
-              const itemDelay = 0.12 + index * 0.18;
+              const sideDelay = isLeft ? 0.04 : 0.14;
 
               return (
-                <div
+                <motion.div
                   key={service.title}
                   className={`timeline-row ${isLeft ? 'timeline-row-left' : 'timeline-row-right'}`}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: sideDelay, ease: EASE_LUXURY }}
                 >
                   {/* Circular node on the central vertical line */}
                   <motion.span
                     className="timeline-node"
                     aria-hidden="true"
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={inView ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
-                    transition={{
-                      duration: 0.35,
-                      delay: Math.max(0.04, itemDelay - 0.05),
-                      ease: EASE_LUXURY,
-                    }}
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ ...SMOOTH_SPRING, delay: sideDelay }}
                   >
                     <span className="timeline-node-core" />
                   </motion.span>
@@ -68,29 +76,31 @@ export default function ServicesTimelineSection({ services }) {
                   <motion.span
                     className="timeline-connector"
                     aria-hidden="true"
-                    initial={{ scaleX: 0, opacity: 0 }}
-                    animate={inView ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
-                    transition={{
-                      duration: 0.38,
-                      delay: itemDelay,
-                      ease: EASE_LUXURY,
-                    }}
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.4, delay: sideDelay + 0.04, ease: EASE_LUXURY }}
                   />
 
-                  {/* Falling service card */}
+                  {/* Service card */}
                   <motion.article
                     className="timeline-card"
-                    initial={{ opacity: 0, y: -32 }}
-                    animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: -32 }}
-                    transition={{
-                      duration: 0.62,
-                      delay: itemDelay + 0.05,
-                      ease: EASE_LUXURY,
-                    }}
+                    initial={{ opacity: 0, y: -26 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ ...SMOOTH_SPRING, delay: sideDelay + 0.06 }}
                   >
                     <Link to="/services" className="timeline-card-link">
                       <div className="timeline-card-img-wrap">
-                        <img src={service.image} alt={service.title} loading="lazy" />
+                        <motion.img
+                          src={service.image}
+                          alt={service.title}
+                          loading="lazy"
+                          initial={{ scale: 1.08 }}
+                          whileInView={{ scale: 1 }}
+                          viewport={{ once: true, amount: 0.2 }}
+                          transition={{ duration: 0.85, delay: sideDelay + 0.08, ease: EASE_LUXURY }}
+                        />
                         <div className="timeline-card-img-overlay" />
                       </div>
                       <div className="timeline-card-body">
@@ -108,7 +118,7 @@ export default function ServicesTimelineSection({ services }) {
                       </div>
                     </Link>
                   </motion.article>
-                </div>
+                </motion.div>
               );
             })}
           </div>
