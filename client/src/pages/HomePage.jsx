@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -116,6 +116,15 @@ const WEEKLY_HOURS = [
 
 export default function HomePage() {
   const [hoursOpen, setHoursOpen] = useState(false);
+  const introVideoRef = useRef(null);
+
+  useEffect(() => {
+    const vid = introVideoRef.current;
+    if (vid) {
+      vid.muted = true;
+      vid.play().catch(() => {});
+    }
+  }, []);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -250,13 +259,19 @@ export default function HomePage() {
           <MaskReveal>
             <div className="editorial-image-frame">
               <video
+                ref={introVideoRef}
                 src="/videos/krittik_pharma.mp4"
                 autoPlay
                 muted
                 loop
                 playsInline
                 preload="auto"
-                poster="/images/intro-pharma-lab.png"
+                disablePictureInPicture
+                disableRemotePlayback
+                onCanPlay={(e) => {
+                  e.currentTarget.muted = true;
+                  e.currentTarget.play().catch(() => {});
+                }}
                 className="editorial-video-crisp"
               />
             </div>
