@@ -1358,6 +1358,11 @@ img {
   grid-template-columns: 0.92fr 1.08fr;
   gap: 44px;
   align-items: start;
+  background-color: #fbf9f5;
+  border: 1px solid var(--border-sand);
+  border-radius: 8px;
+  padding: clamp(24px, 3.6vw, 46px);
+  box-shadow: 0 18px 48px rgba(53, 41, 31, 0.05);
 }
 
 .contact-detail-block {
@@ -2820,6 +2825,12 @@ img {
   --kp-dot: rgba(245, 243, 238, 0.08);
   --kp-ghost: rgba(196, 146, 104, 0.3);
   --kp-halo: rgba(196, 146, 104, 0.16);
+}
+
+[data-theme='dark'] .contact-editorial-grid {
+  background-color: #201b17;
+  border-color: rgba(196, 146, 104, 0.26);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
 }
 
 [data-theme='dark'] .enquiry-card,
