@@ -358,6 +358,7 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: right center;
+  filter: contrast(1.06) saturate(1.05);
 }
 
 .hero-cinematic.hero-light {
@@ -368,9 +369,9 @@ img {
 .hero-cinematic.hero-light .hero-warm-overlay {
   background: linear-gradient(
     95deg,
-    rgba(247, 240, 228, 0.86) 0%,
-    rgba(247, 240, 228, 0.58) 42%,
-    rgba(247, 240, 228, 0.1) 70%,
+    rgba(247, 240, 228, 0.42) 0%,
+    rgba(247, 240, 228, 0.22) 42%,
+    rgba(247, 240, 228, 0.04) 68%,
     rgba(247, 240, 228, 0) 100%
   );
 }
@@ -381,10 +382,12 @@ img {
 
 .hero-cinematic.hero-light .hero-headline {
   color: var(--dark-brown);
+  text-shadow: 0 1px 14px rgba(247, 240, 228, 0.65);
 }
 
 .hero-cinematic.hero-light .hero-subcopy {
   color: var(--text-secondary);
+  text-shadow: 0 1px 10px rgba(247, 240, 228, 0.65);
 }
 
 .hero-cinematic.hero-light .hero-scroll-indicator {
