@@ -2,246 +2,171 @@ import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { EASE_LUXURY } from './MotionPrimitives';
 
-const INDIA_HUB = { x: 316, y: 222 };
+const HYDERABAD = { x: 268, y: 296 };
 
-const ROUTES = [
+// Real lat/lon projected outline of India (68.1°E–97.4°E, 8.1°N–37.1°N)
+const INDIA_PATH =
+  'M 219 32 L 262 53 L 284 74 L 272 100 L 296 124 L 287 143 L 329 162 L 383 171 L 386 153 L 396 155 L 394 166 L 429 170 L 435 157 L 464 139 L 500 151 L 473 170 L 467 194 L 451 234 L 436 210 L 425 193 L 407 186 L 396 192 L 386 238 L 372 241 L 357 264 L 327 292 L 290 317 L 290 354 L 284 391 L 255 421 L 241 397 L 222 356 L 210 323 L 198 273 L 198 245 L 190 238 L 176 252 L 151 230 L 167 222 L 145 213 L 150 202 L 177 198 L 158 169 L 197 141 L 211 124 L 220 106 L 212 82 L 209 66 Z';
+
+// 3 animated supply lines moving outward from Hyderabad
+const OUTBOUND_LINES = [
   {
-    id: 'middle-east',
-    label: 'MIDDLE EAST',
-    x: 205,
-    y: 196,
-    cx: 258,
-    cy: 175,
-    labelDx: -6,
-    labelDy: -12,
-    anchor: 'end',
+    id: 'west-corridor',
+    d: 'M 268 296 Q 170 250 58 215',
+    endX: 58,
+    endY: 215,
+    delay: 0.25,
   },
   {
-    id: 'europe',
-    label: 'EUROPE',
-    x: 132,
-    y: 88,
-    cx: 215,
-    cy: 112,
-    labelDx: 0,
-    labelDy: -12,
-    anchor: 'middle',
+    id: 'east-corridor',
+    d: 'M 268 296 Q 410 252 575 212',
+    endX: 575,
+    endY: 212,
+    delay: 0.45,
   },
   {
-    id: 'africa',
-    label: 'AFRICA',
-    x: 176,
-    y: 298,
-    cx: 235,
-    cy: 278,
-    labelDx: -10,
-    labelDy: 16,
-    anchor: 'end',
-  },
-  {
-    id: 'south-asia',
-    label: 'NEIGHBORING ASIA',
-    x: 378,
-    y: 194,
-    cx: 348,
-    cy: 178,
-    labelDx: 10,
-    labelDy: -10,
-    anchor: 'start',
-  },
-  {
-    id: 'sri-lanka',
-    label: 'SRI LANKA',
-    x: 332,
-    y: 304,
-    cx: 344,
-    cy: 265,
-    labelDx: 10,
-    labelDy: 5,
-    anchor: 'start',
-  },
-  {
-    id: 'east-asia',
-    label: 'EAST ASIA',
-    x: 492,
-    y: 136,
-    cx: 412,
-    cy: 140,
-    labelDx: 8,
-    labelDy: -10,
-    anchor: 'start',
-  },
-  {
-    id: 'se-asia',
-    label: 'SE ASIA',
-    x: 468,
-    y: 292,
-    cx: 405,
-    cy: 245,
-    labelDx: 10,
-    labelDy: 14,
-    anchor: 'start',
+    id: 'south-corridor',
+    d: 'M 268 296 Q 360 365 492 430',
+    endX: 492,
+    endY: 430,
+    delay: 0.65,
   },
 ];
 
 export default function IndiaSupplyMap() {
   const mapRef = useRef(null);
-  const inView = useInView(mapRef, { once: true, amount: 0.25 });
+  const inView = useInView(mapRef, { once: true, amount: 0.2 });
 
   return (
-    <div ref={mapRef} className="india-map-card" aria-label="Animated map showing Krittik Pharma supply routes from India to nearby countries and global markets">
-      <svg
-        viewBox="0 0 640 400"
-        className="india-map-svg"
-        role="img"
-        aria-hidden="true"
-      >
+    <div
+      ref={mapRef}
+      className="india-map-card"
+      aria-label="Colorful map of India with animated supply lines radiating from Hyderabad"
+    >
+      <svg viewBox="0 0 640 480" className="india-map-svg" role="img" aria-hidden="true">
         <defs>
-          <radialGradient id="indiaHubGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#0f766e" stopOpacity="0.28" />
+          <linearGradient id="indiaColorfulGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+            <stop offset="0%" stopColor="#e89a4c" />
+            <stop offset="48%" stopColor="#e6c88a" />
+            <stop offset="100%" stopColor="#14847a" />
+          </linearGradient>
+
+          <radialGradient id="hydGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#0f766e" stopOpacity="0.35" />
             <stop offset="100%" stopColor="#0f766e" stopOpacity="0" />
           </radialGradient>
+
+          <filter id="indiaSoftShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#3c3028" floodOpacity="0.12" />
+          </filter>
         </defs>
 
-        {/* Subtle editorial latitude / longitude grid */}
+        {/* Subtle editorial grid */}
         <g className="india-map-grid">
-          <line x1="0" y1="80" x2="640" y2="80" />
-          <line x1="0" y1="160" x2="640" y2="160" />
-          <line x1="0" y1="240" x2="640" y2="240" />
-          <line x1="0" y1="320" x2="640" y2="320" />
-          <line x1="128" y1="0" x2="128" y2="400" />
-          <line x1="256" y1="0" x2="256" y2="400" />
-          <line x1="384" y1="0" x2="384" y2="400" />
-          <line x1="512" y1="0" x2="512" y2="400" />
+          <line x1="0" y1="96" x2="640" y2="96" />
+          <line x1="0" y1="192" x2="640" y2="192" />
+          <line x1="0" y1="288" x2="640" y2="288" />
+          <line x1="0" y1="384" x2="640" y2="384" />
+          <line x1="128" y1="0" x2="128" y2="480" />
+          <line x1="256" y1="0" x2="256" y2="480" />
+          <line x1="384" y1="0" x2="384" y2="480" />
+          <line x1="512" y1="0" x2="512" y2="480" />
         </g>
 
-        {/* Surrounding landmasses (stylized editorial silhouettes) */}
-        <g className="india-map-landmass">
-          {/* Europe / Mediterranean */}
-          <path d="M40 42 L155 34 L190 62 L172 104 L125 118 L78 106 L44 80 Z" />
-          {/* Middle East / Arabian Peninsula */}
-          <path d="M168 142 L238 146 L252 192 L222 232 L176 226 L156 178 Z" />
-          {/* North & East Africa */}
-          <path d="M36 164 L138 168 L164 232 L196 278 L174 358 L92 366 L38 292 Z" />
-          {/* Central & East Asia */}
-          <path d="M242 36 L496 32 L578 88 L548 164 L468 182 L386 158 L338 136 L262 114 Z" />
-          {/* Southeast Asia & Maritime Archipelago */}
-          <path d="M388 184 L446 192 L462 248 L434 268 L402 238 Z" />
-          <path d="M448 286 L526 292 L542 324 L464 328 Z" />
-          {/* Sri Lanka */}
-          <path d="M326 292 L338 292 L340 314 L328 314 Z" />
-        </g>
-
-        {/* Highlighted India Hub Silhouette */}
+        {/* Colorful India Map */}
         <motion.path
-          className="india-map-india"
-          d="M292 138 L322 132 L342 152 L366 168 L376 190 L356 208 L346 244 L326 286 L312 284 L294 242 L274 214 L272 184 L288 164 Z"
-          initial={{ opacity: 0.4, scale: 0.96 }}
-          animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0.4, scale: 0.96 }}
+          d={INDIA_PATH}
+          fill="url(#indiaColorfulGrad)"
+          filter="url(#indiaSoftShadow)"
+          className="india-map-india-colorful"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.8, ease: EASE_LUXURY }}
-          style={{ transformOrigin: '320px 210px' }}
+          style={{ transformOrigin: '310px 235px' }}
         />
 
-        {/* Soft ambient glow at India origin */}
-        <circle cx={INDIA_HUB.x} cy={INDIA_HUB.y} r="44" fill="url(#indiaHubGlow)" />
+        {/* Ambient glow at Hyderabad */}
+        <circle cx={HYDERABAD.x} cy={HYDERABAD.y} r="36" fill="url(#hydGlow)" />
 
-        {/* Animated curved supply lines from India to nearby countries */}
-        {ROUTES.map((route, index) => {
-          const d = `M ${INDIA_HUB.x} ${INDIA_HUB.y} Q ${route.cx} ${route.cy} ${route.x} ${route.y}`;
-          const delay = 0.2 + index * 0.14;
+        {/* 3 Moving Supply Lines radiating out from Hyderabad */}
+        {OUTBOUND_LINES.map((line) => (
+          <g key={line.id}>
+            {/* Base soft guide */}
+            <path d={line.d} className="india-map-route-guide" fill="none" />
 
-          return (
-            <g key={route.id}>
-              {/* Subtle dashed base guide */}
-              <path d={d} className="india-map-route-guide" fill="none" />
+            {/* Progressive draw line */}
+            <motion.path
+              d={line.d}
+              className="india-map-route-line"
+              fill="none"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={inView ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+              transition={{ duration: 0.95, delay: line.delay, ease: EASE_LUXURY }}
+            />
 
-              {/* Animated drawing line */}
-              <motion.path
-                d={d}
-                className="india-map-route-line"
-                fill="none"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={inView ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
-                transition={{ duration: 0.9, delay, ease: EASE_LUXURY }}
-              />
-
-              {/* Destination node */}
-              <motion.circle
-                cx={route.x}
-                cy={route.y}
-                r="4"
-                className="india-map-dest-node"
-                initial={{ scale: 0, opacity: 0 }}
-                animate={inView ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
-                transition={{ duration: 0.35, delay: delay + 0.65, ease: EASE_LUXURY }}
-              />
-
-              {/* Subtle destination pulse ring */}
-              <motion.circle
-                cx={route.x}
-                cy={route.y}
-                r="4"
-                className="india-map-dest-pulse"
-                fill="none"
-                initial={{ scale: 1, opacity: 0 }}
-                animate={
-                  inView
-                    ? { scale: [1, 2.4, 2.4], opacity: [0.6, 0, 0] }
-                    : { scale: 1, opacity: 0 }
-                }
-                transition={{
+            {/* Continuous moving flow pulse along the line */}
+            <motion.path
+              d={line.d}
+              className="india-map-route-flow"
+              fill="none"
+              strokeDasharray="14 26"
+              initial={{ strokeDashoffset: 0, opacity: 0 }}
+              animate={
+                inView
+                  ? { strokeDashoffset: -160, opacity: [0, 0.95, 0.95] }
+                  : { strokeDashoffset: 0, opacity: 0 }
+              }
+              transition={{
+                strokeDashoffset: {
                   duration: 2.6,
-                  delay: delay + 0.9,
                   repeat: Infinity,
-                  ease: 'easeOut',
-                }}
-              />
+                  ease: 'linear',
+                  delay: line.delay + 0.5,
+                },
+                opacity: { duration: 0.5, delay: line.delay + 0.5 },
+              }}
+            />
 
-              {/* Region label */}
-              <motion.text
-                x={route.x + route.labelDx}
-                y={route.y + route.labelDy}
-                textAnchor={route.anchor}
-                className="india-map-label"
-                initial={{ opacity: 0 }}
-                animate={inView ? { opacity: 1 } : { opacity: 0 }}
-                transition={{ duration: 0.45, delay: delay + 0.7 }}
-              >
-                {route.label}
-              </motion.text>
-            </g>
-          );
-        })}
+            {/* Outbound arrowhead / endpoint dot */}
+            <motion.circle
+              cx={line.endX}
+              cy={line.endY}
+              r="4"
+              className="india-map-dest-node"
+              initial={{ scale: 0, opacity: 0 }}
+              animate={inView ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
+              transition={{ duration: 0.35, delay: line.delay + 0.75, ease: EASE_LUXURY }}
+            />
+          </g>
+        ))}
 
-        {/* India central hub pulsing beacon */}
+        {/* Hyderabad Central Hub */}
         <motion.circle
-          cx={INDIA_HUB.x}
-          cy={INDIA_HUB.y}
+          cx={HYDERABAD.x}
+          cy={HYDERABAD.y}
           r="6"
           className="india-map-hub-pulse"
           fill="none"
           animate={
-            inView
-              ? { scale: [1, 2.8, 2.8], opacity: [0.7, 0, 0] }
-              : { scale: 1, opacity: 0 }
+            inView ? { scale: [1, 2.8, 2.8], opacity: [0.8, 0, 0] } : { scale: 1, opacity: 0 }
           }
-          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeOut' }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
         />
-        <circle cx={INDIA_HUB.x} cy={INDIA_HUB.y} r="5.5" className="india-map-hub-dot" />
+        <circle cx={HYDERABAD.x} cy={HYDERABAD.y} r="5.5" className="india-map-hub-dot" />
 
         <text
-          x={INDIA_HUB.x}
-          y={INDIA_HUB.y - 13}
+          x={HYDERABAD.x}
+          y={HYDERABAD.y - 12}
           textAnchor="middle"
           className="india-map-hub-label"
         >
-          INDIA
+          HYDERABAD
         </text>
       </svg>
 
       <div className="india-map-caption">
-        <span>Pan-India Sourcing Network</span>
-        <span>7+ Regional &amp; Global Corridors</span>
+        <span>Hyderabad Hub</span>
+        <span>Pan-India &amp; Global Reach</span>
       </div>
     </div>
   );

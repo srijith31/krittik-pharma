@@ -1504,6 +1504,18 @@ img {
   stroke-width: 1.5;
 }
 
+.india-map-india-colorful {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.india-map-route-flow {
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
 .india-map-route-guide {
   stroke: rgba(15, 118, 110, 0.18);
   stroke-width: 1;
@@ -1620,6 +1632,14 @@ img {
 
 [data-theme='dark'] .india-map-hub-label {
   fill: #2dd4bf;
+}
+
+[data-theme='dark'] .india-map-india-colorful {
+  stroke: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme='dark'] .india-map-route-flow {
+  stroke: #f5efe6;
 }
 
 [data-theme='dark'] .india-map-caption {
