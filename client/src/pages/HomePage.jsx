@@ -6,9 +6,8 @@ import {
   FadeUp,
   LineReveal,
   MaskReveal,
-  StaggerGroup,
-  StaggerItem,
 } from '../components/MotionPrimitives';
+import ServicesTimelineSection from '../components/ServicesTimelineSection';
 import WhyMoleculeSection from '../components/WhyMoleculeSection';
 
 const CAPABILITIES = [
@@ -289,59 +288,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. WHAT WE DO - CAPABILITIES */}
-      <section id="capabilities" className="capabilities-section">
-        <div className="container">
-          <div className="section-header-split">
-            <FadeUp>
-              <span className="eyebrow capabilities-eyebrow">WHAT WE DO</span>
-              <h2 className="display-heading section-title-lg capabilities-heading">
-                Connecting Pharmaceutical Excellence With Global Markets.
-              </h2>
-              <p className="capabilities-intro">
-                From specialized manufacturing coordination to international sourcing and
-                distribution, we simplify pharmaceutical supply chains.
-              </p>
-            </FadeUp>
-            <FadeUp delay={0.12}>
-              <Link to="/services" className="btn-outline-dark">
-                View All Services
-              </Link>
-            </FadeUp>
-          </div>
-
-          <StaggerGroup className="capabilities-grid" stagger={0.09}>
-            {CAPABILITIES.map((cap) => (
-              <StaggerItem
-                key={cap.title}
-                className={`capability-card ${
-                  cap.featured ? 'featured' : cap.secondary ? 'secondary' : ''
-                }`}
-              >
-                <Link to="/services" className="capability-card-link">
-                  <div className="capability-img-wrap">
-                    <img src={cap.image} alt={cap.title} loading="lazy" />
-                    <div className="capability-img-overlay" />
-                  </div>
-                  <div className="capability-body">
-                    <div>
-                      <span className="capability-num">{cap.num}</span>
-                      <h3 className="capability-title">{cap.title}</h3>
-                      <p className="capability-desc">{cap.desc}</p>
-                    </div>
-                    <span className="learn-arrow-link">
-                      <span>LEARN MORE</span>
-                      <span className="arrow-glyph" aria-hidden="true">
-                        →
-                      </span>
-                    </span>
-                  </div>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-        </div>
-      </section>
+      {/* 3. WHAT WE DO - SERVICES TIMELINE */}
+      <ServicesTimelineSection services={CAPABILITIES} />
 
       {/* 4. PRODUCTS SHOWCASE */}
       <section className="portfolio-section">
