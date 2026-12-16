@@ -12,91 +12,21 @@ const NAV_ITEMS = [
 ];
 
 export function KrittikLogo({ light = false }) {
-  const wordColor = light ? '#F7F4ED' : '#007A74';
-  const subColor = light ? 'rgba(247, 244, 237, 0.88)' : '#2E2622';
-  const leftShapeColor = light ? '#F7F4ED' : '#00807A';
-  const wingColor = '#E2A420';
-  const dotColor = '#EA5B25';
-
   return (
     <Link to="/" className="brand-mark" aria-label="Krittik Pharma Private Limited Home">
-      <svg
-        width="44"
-        height="46"
-        viewBox="0 0 80 86"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ flexShrink: 0 }}
-      >
-        {/* Top orange circle */}
-        <circle cx="31" cy="14" r="6.5" fill={dotColor} />
-        {/* Tiny arcing stars */}
-        <path
-          d="M41 11L42.1 13.6L44.8 13.8L42.7 15.5L43.4 18.2L41 16.7L38.6 18.2L39.3 15.5L37.2 13.8L39.9 13.6Z"
-          fill={wingColor}
-        />
-        <path
-          d="M40.5 21L41.2 22.7L43 22.8L41.6 24L42 25.8L40.5 24.8L39 25.8L39.4 24L38 22.8L39.8 22.7Z"
-          fill={wingColor}
-        />
-        <path
-          d="M36 25.5L36.5 26.8L37.9 26.9L36.8 27.8L37.2 29.2L36 28.4L34.8 29.2L35.2 27.8L34.1 26.9L35.5 26.8Z"
-          fill={wingColor}
-        />
-        <path
-          d="M30.5 27.5L30.9 28.5L32 28.6L31.1 29.3L31.4 30.4L30.5 29.8L29.6 30.4L29.9 29.3L29 28.6L30.1 28.5Z"
-          fill={wingColor}
-        />
-        {/* Left notched pillar */}
-        <path
-          d="M6 27H29C31.2 27 32.3 29.6 30.8 31.2L22.5 40.5C21.2 42 21.2 44.2 22.4 45.8L34 61.5C35.4 63.4 34 66 31.6 66H6V27Z"
-          fill={leftShapeColor}
-        />
-        {/* Right curved golden wing */}
-        <path
-          d="M35 28.5C50.5 28.5 62 38.2 62 50C62 61.8 50.5 70 35 70C32.5 70 31.2 67 32.9 65.1L42.8 54.4C44.8 52.2 44.8 48.8 42.8 46.6L33.1 33.4C31.7 31.5 32.8 28.5 35 28.5Z"
-          fill={wingColor}
-        />
-      </svg>
-
-      <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
-        <span
-          style={{
-            fontFamily: "'Cormorant Garamond', Georgia, serif",
-            fontSize: '30px',
-            fontWeight: 700,
-            color: wordColor,
-            letterSpacing: '0.01em',
-            lineHeight: 0.92,
-            transition: 'color 0.3s ease',
-          }}
-        >
-          Krittik
-        </span>
-        <span
-          style={{
-            display: 'block',
-            height: '1px',
-            width: '100%',
-            backgroundColor: wingColor,
-            margin: '4px 0 4px',
-          }}
-        />
-        <span
-          style={{
-            fontFamily: "'Plus Jakarta Sans', sans-serif",
-            fontSize: '8.5px',
-            fontWeight: 600,
-            color: subColor,
-            letterSpacing: '1.8px',
-            textTransform: 'uppercase',
-            whiteSpace: 'nowrap',
-            transition: 'color 0.3s ease',
-          }}
-        >
-          PHARMA PRIVATE LIMITED
-        </span>
-      </div>
+      <img
+        src="/images/krittik-logo.png"
+        alt="Krittik Pharma Private Limited"
+        style={{
+          height: '44px',
+          width: 'auto',
+          objectFit: 'contain',
+          filter: light
+            ? 'brightness(1.22) drop-shadow(0 2px 10px rgba(247, 244, 237, 0.45))'
+            : 'none',
+          transition: 'filter 0.3s ease',
+        }}
+      />
     </Link>
   );
 }
