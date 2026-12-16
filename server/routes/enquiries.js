@@ -20,7 +20,7 @@ async function sendEnquiryEmail({ name, email, phone, company, message }) {
     return { sent: false, reason: 'RESEND_API_KEY not configured' };
   }
 
-  const toEmail = process.env.ENQUIRY_TO_EMAIL || 'srijithnakka@gmail.com';
+  const toEmail = process.env.ENQUIRY_TO_EMAIL || 'brilliantbrainsteam@gmail.com';
   const fromEmail =
     process.env.ENQUIRY_FROM_EMAIL || 'Krittik Pharma Website <onboarding@resend.dev>';
 
