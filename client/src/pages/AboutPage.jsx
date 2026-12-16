@@ -1,14 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { EASE_LUXURY, FadeUp, LineReveal, MaskReveal } from '../components/MotionPrimitives';
+import IndiaSupplyMap from '../components/IndiaSupplyMap';
 
 const ABOUT_SECTIONS = [
   {
     eyebrow: 'Company Introduction',
     title: 'Welcome to Krittik Pharma',
     copy: 'We are a leading trading company specializing in the pharmaceutical sector, focusing on Active Pharmaceutical Ingredients (APIs), Intermediates, Specialty Chemicals, and Pellets. Our products are sourced from reliable and reputed manufacturers and suppliers across India, ensuring the highest quality for our clients.',
-    image: '/images/intro-pharma-lab.png',
-    alt: 'Pharmaceutical laboratory at Krittik Pharma',
+    customMedia: 'india-map',
     reverse: false,
   },
   {
@@ -88,7 +88,11 @@ export default function AboutPage() {
               className={`about-editorial-row ${sec.reverse ? 'reverse' : ''}`}
             >
               <MaskReveal direction={sec.reverse ? 'right' : 'left'} className="about-media">
-                <img src={sec.image} alt={sec.alt} loading="lazy" />
+                {sec.customMedia === 'india-map' ? (
+                  <IndiaSupplyMap />
+                ) : (
+                  <img src={sec.image} alt={sec.alt} loading="lazy" />
+                )}
               </MaskReveal>
 
               <FadeUp className="about-copy">

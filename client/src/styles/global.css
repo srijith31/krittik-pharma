@@ -1467,6 +1467,165 @@ img {
   transform: scale(1.04);
 }
 
+/* Animated India Supply Route Map (About Us) */
+.india-map-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 50% 48%, #fbf9f4 0%, #efe6d5 100%);
+  border: 1px solid rgba(210, 191, 165, 0.78);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.india-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.india-map-grid line {
+  stroke: rgba(168, 117, 73, 0.12);
+  stroke-width: 1;
+}
+
+.india-map-landmass path {
+  fill: rgba(210, 191, 165, 0.42);
+  stroke: rgba(168, 117, 73, 0.28);
+  stroke-width: 1;
+}
+
+.india-map-india {
+  fill: rgba(15, 118, 110, 0.18);
+  stroke: #0f766e;
+  stroke-width: 1.5;
+}
+
+.india-map-route-guide {
+  stroke: rgba(15, 118, 110, 0.18);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.india-map-route-line {
+  stroke: #0f766e;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.india-map-dest-node {
+  fill: #a87549;
+  stroke: #fbf9f4;
+  stroke-width: 1.5;
+}
+
+.india-map-dest-pulse {
+  stroke: #a87549;
+  stroke-width: 1.2;
+}
+
+.india-map-hub-dot {
+  fill: #0f766e;
+  stroke: #fbf9f4;
+  stroke-width: 2;
+}
+
+.india-map-hub-pulse {
+  stroke: #0f766e;
+  stroke-width: 1.4;
+}
+
+.india-map-label {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  fill: #4b3e34;
+}
+
+.india-map-hub-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  fill: #0f766e;
+}
+
+.india-map-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #65594f;
+  pointer-events: none;
+}
+
+[data-theme='dark'] .india-map-card {
+  background: radial-gradient(circle at 50% 48%, #28221d 0%, #1c1815 100%);
+  border-color: rgba(196, 146, 104, 0.25);
+}
+
+[data-theme='dark'] .india-map-grid line {
+  stroke: rgba(196, 146, 104, 0.1);
+}
+
+[data-theme='dark'] .india-map-landmass path {
+  fill: rgba(90, 76, 64, 0.35);
+  stroke: rgba(196, 146, 104, 0.22);
+}
+
+[data-theme='dark'] .india-map-india {
+  fill: rgba(45, 212, 191, 0.18);
+  stroke: #2dd4bf;
+}
+
+[data-theme='dark'] .india-map-route-guide {
+  stroke: rgba(45, 212, 191, 0.18);
+}
+
+[data-theme='dark'] .india-map-route-line {
+  stroke: #2dd4bf;
+}
+
+[data-theme='dark'] .india-map-dest-node {
+  fill: #c49268;
+  stroke: #1c1815;
+}
+
+[data-theme='dark'] .india-map-dest-pulse {
+  stroke: #c49268;
+}
+
+[data-theme='dark'] .india-map-hub-dot {
+  fill: #2dd4bf;
+  stroke: #1c1815;
+}
+
+[data-theme='dark'] .india-map-hub-pulse {
+  stroke: #2dd4bf;
+}
+
+[data-theme='dark'] .india-map-label {
+  fill: #d6c8ba;
+}
+
+[data-theme='dark'] .india-map-hub-label {
+  fill: #2dd4bf;
+}
+
+[data-theme='dark'] .india-map-caption {
+  color: #b7a899;
+}
+
 /* Products Landing Cards */
 .products-landing-grid {
   display: grid;
