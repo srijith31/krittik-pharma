@@ -42,7 +42,7 @@ export default function ServicesTimelineSection({ services }) {
           <div className="services-timeline-items">
             {services.map((service, index) => {
               const isLeft = index % 2 === 0;
-              const itemDelay = 0.14 + index * 0.22;
+              const itemDelay = 0.12 + index * 0.18;
 
               return (
                 <div
@@ -56,8 +56,8 @@ export default function ServicesTimelineSection({ services }) {
                     initial={{ scale: 0, opacity: 0 }}
                     animate={inView ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
                     transition={{
-                      duration: 0.4,
-                      delay: Math.max(0.05, itemDelay - 0.06),
+                      duration: 0.35,
+                      delay: Math.max(0.04, itemDelay - 0.05),
                       ease: EASE_LUXURY,
                     }}
                   >
@@ -71,7 +71,7 @@ export default function ServicesTimelineSection({ services }) {
                     initial={{ scaleX: 0, opacity: 0 }}
                     animate={inView ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
                     transition={{
-                      duration: 0.45,
+                      duration: 0.38,
                       delay: itemDelay,
                       ease: EASE_LUXURY,
                     }}
@@ -80,19 +80,11 @@ export default function ServicesTimelineSection({ services }) {
                   {/* Falling service card */}
                   <motion.article
                     className="timeline-card"
-                    initial={{
-                      opacity: 0,
-                      y: -44,
-                      rotate: isLeft ? -1.4 : 1.4,
-                    }}
-                    animate={
-                      inView
-                        ? { opacity: 1, y: 0, rotate: 0 }
-                        : { opacity: 0, y: -44, rotate: isLeft ? -1.4 : 1.4 }
-                    }
+                    initial={{ opacity: 0, y: -32 }}
+                    animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: -32 }}
                     transition={{
-                      duration: 0.72,
-                      delay: itemDelay + 0.06,
+                      duration: 0.62,
+                      delay: itemDelay + 0.05,
                       ease: EASE_LUXURY,
                     }}
                   >
