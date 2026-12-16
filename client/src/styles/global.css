@@ -1265,6 +1265,7 @@ img {
   background-color: var(--cream);
   padding: clamp(36px, 4vw, 52px) 0 clamp(28px, 3vw, 38px);
   border-top: 1px solid var(--border-sand);
+  border-bottom: 1px solid var(--border-sand);
 }
 
 .cred-reveal-section + .contact-editorial-section {
