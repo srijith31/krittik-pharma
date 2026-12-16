@@ -101,8 +101,19 @@ router.post('/', async (req, res) => {
       savedId = fallback.id;
     }
 
-    const emailResult = await sendEnquiryEmail({ name, email, phone, company, message });
-    return res.status(201).json({ ok: true, id: savedId, emailSent: emailResult.sent });
+    let emailResult = { sent: false };
+    try {
+      emailResult = await sendEnquiryEmail({ name, email, phone, company, message });
+    } catch (mailErr) {
+      console.error('Enquiry email warning:', mailErr.message);
+      emailResult = { sent: false, reason: mailErr.message };
+    }
+
+    return res.status(201).json({
+      ok: true,
+      id: savedId,
+      emailSent: emailResult.sent,
+    });
   } catch (err) {
     console.error('Enquiry error:', err);
     return res.status(500).json({ error: 'Unable to submit enquiry right now.' });
