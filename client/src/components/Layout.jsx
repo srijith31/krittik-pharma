@@ -38,10 +38,8 @@ export function FloatingHeader({ theme = 'light', toggleTheme }) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const hasDarkHero =
-    location.pathname === '/about-us' ||
-    location.pathname === '/services';
-  const hasLightHero = location.pathname === '/';
+  const hasDarkHero = location.pathname === '/services';
+  const hasLightHero = location.pathname === '/' || location.pathname === '/about-us';
 
   useEffect(() => {
     const onScroll = () => {

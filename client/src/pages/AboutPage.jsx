@@ -1,110 +1,155 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { EASE_LUXURY, FadeUp, LineReveal, MaskReveal } from '../components/MotionPrimitives';
+import { Link } from 'react-router-dom';
+import { FadeUp } from '../components/MotionPrimitives';
 import IndiaSupplyMap from '../components/IndiaSupplyMap';
 
-const ABOUT_SECTIONS = [
+const STATS = [
+  { value: '530+', label: 'Pharmaceutical Products' },
+  { value: 'US-FDA & WHO', label: 'Approved GMP Plants' },
+  { value: '4', label: 'Core Product Verticals' },
+  { value: 'Pan-India & Global', label: 'Sourcing & Supply Network' },
+];
+
+const EXPERTISE_CARDS = [
   {
-    eyebrow: 'Company Introduction',
-    title: 'Welcome to Krittik Pharma',
-    copy: 'We are a leading trading company specializing in the pharmaceutical sector, focusing on Active Pharmaceutical Ingredients (APIs), Intermediates, Specialty Chemicals, and Pellets. Our products are sourced from reliable and reputed manufacturers and suppliers across India, ensuring the highest quality for our clients.',
-    customMedia: 'india-map',
-    reverse: false,
+    title: 'Pan-India Distribution',
+    copy: 'A robust distribution network covering all major pharmaceutical manufacturing hubs across India.',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </svg>
+    ),
   },
   {
-    eyebrow: 'Distribution & Quality',
-    title: 'Our Expertise',
-    copy: 'At Krittik Pharma, we have established a robust distribution network covering all major markets in India. We collaborate with GMP-certified manufacturing plants approved by leading health authorities such as the US-FDA, WHO, and others. This enables us to deliver superior quality products to both domestic and international markets.',
-    image: '/images/about-expertise.jpg',
-    alt: 'Pharmaceutical API powders, pellets, and formulations',
-    reverse: true,
+    title: 'GMP & Regulatory Approvals',
+    copy: 'Collaboration with GMP-certified facilities approved by leading health authorities including US-FDA and WHO.',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3 4 6.5v5.5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6.5L12 3Z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+    ),
   },
   {
-    eyebrow: 'Purpose & Values',
-    title: 'Our Vision and Mission',
-    copy: 'Our vision is to provide high-quality and affordable pharmaceutical products to our clients. Our mission is to establish long-term, mutually beneficial relationships with our stakeholders based on trust, transparency, and professionalism. We are dedicated to upholding the highest standards of ethics, compliance, and quality in all our business operations.',
-    image: '/images/about-vision.jpg',
-    alt: 'Pharmaceutical tablets representing quality and care',
-    reverse: false,
-  },
-  {
-    eyebrow: 'Continuous Standards',
-    title: 'Commitment to Excellence',
-    copy: 'We continuously monitor market trends and customer needs, striving to offer the best products and services to our clients. Our team is committed to ensuring that every product we supply meets the stringent quality standards required in the pharmaceutical industry. We look forward to serving you with excellence and reliability.',
-    image: '/images/about-commitment.jpg',
-    alt: 'Krittik Pharma Private Limited partnership handshake',
-    reverse: true,
+    title: 'Domestic & Global Reach',
+    copy: 'Consistent sourcing and supply coordination delivering quality pharmaceutical materials to domestic and international markets.',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18" />
+        <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" />
+      </svg>
+    ),
   },
 ];
 
 export default function AboutPage() {
   return (
-    <>
-      <section className="subpage-hero-dark">
-        <motion.img
-          src="/images/service-manufacturing.png"
-          alt="Pharmaceutical manufacturing facility"
-          initial={{ scale: 1.07, opacity: 0.7 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.2, ease: EASE_LUXURY }}
-        />
-        <div className="subpage-hero-overlay" />
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <motion.span
-            className="hero-eyebrow"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: EASE_LUXURY }}
-          >
-            Our Organization
-          </motion.span>
-          <motion.h1
-            className="hero-headline"
-            style={{ marginBottom: '12px' }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: EASE_LUXURY }}
-          >
-            About Krittik Pharma
-          </motion.h1>
-          <motion.p
-            className="hero-subcopy"
-            style={{ marginBottom: 0 }}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.22, ease: EASE_LUXURY }}
-          >
-            Trusted sourcing, ethical trade, and quality-driven pharmaceutical partnerships across
-            India and global markets.
-          </motion.p>
-        </div>
-      </section>
-
-      <section className="about-editorial-section">
+    <div className="about-page-v2">
+      {/* 1. HERO */}
+      <section className="about-v2-hero">
         <div className="container">
-          {ABOUT_SECTIONS.map((sec) => (
-            <div
-              key={sec.title}
-              className={`about-editorial-row ${sec.reverse ? 'reverse' : ''}`}
-            >
-              <MaskReveal direction={sec.reverse ? 'right' : 'left'} className="about-media">
-                {sec.customMedia === 'india-map' ? (
-                  <IndiaSupplyMap />
-                ) : (
-                  <img src={sec.image} alt={sec.alt} loading="lazy" />
-                )}
-              </MaskReveal>
+          <FadeUp className="about-v2-hero-copy">
+            <span className="about-teal-eyebrow">About Krittik Pharma</span>
+            <h1 className="display-heading about-v2-hero-title">
+              Connecting pharmaceutical excellence worldwide.
+            </h1>
+            <p className="about-v2-hero-lead">
+              We are a trusted pharmaceutical trading partner sourcing certified APIs,
+              intermediates, specialty chemicals, and pellets from India&apos;s premier
+              manufacturers.
+            </p>
+          </FadeUp>
 
-              <FadeUp className="about-copy">
-                <span className="eyebrow">{sec.eyebrow}</span>
-                <h2 className="display-heading intro-heading">{sec.title}</h2>
-                <LineReveal className="editorial-line" style={{ marginBottom: '20px' }} />
-                <p className="intro-copy">{sec.copy}</p>
-              </FadeUp>
-            </div>
-          ))}
+          <FadeUp delay={0.1} className="about-v2-map-wrap">
+            <IndiaSupplyMap />
+          </FadeUp>
         </div>
       </section>
-    </>
+
+      {/* 2. STATS STRIP */}
+      <section className="about-v2-stats-section" aria-label="Key Figures">
+        <div className="container">
+          <FadeUp>
+            <div className="about-v2-stats-grid">
+              {STATS.map((stat) => (
+                <div key={stat.label} className="about-v2-stat-item">
+                  <div className="about-v2-stat-value">{stat.value}</div>
+                  <div className="about-v2-stat-label">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </FadeUp>
+        </div>
+      </section>
+
+      {/* 3. EXPERTISE CARD GRID */}
+      <section className="about-v2-section">
+        <div className="container">
+          <FadeUp className="about-v2-section-head">
+            <span className="about-teal-eyebrow">Distribution &amp; Quality</span>
+            <h2 className="display-heading about-v2-section-title">Our Expertise</h2>
+          </FadeUp>
+
+          <div className="about-v2-expertise-grid">
+            {EXPERTISE_CARDS.map((card, idx) => (
+              <FadeUp key={card.title} delay={idx * 0.08} className="about-v2-card">
+                <div className="about-v2-card-icon">{card.icon}</div>
+                <h3 className="about-v2-card-title">{card.title}</h3>
+                <p className="about-v2-card-copy">{card.copy}</p>
+              </FadeUp>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. VISION & MISSION SIDE-BY-SIDE */}
+      <section className="about-v2-section about-v2-section-alt">
+        <div className="container">
+          <FadeUp className="about-v2-section-head">
+            <span className="about-teal-eyebrow">Purpose &amp; Values</span>
+            <h2 className="display-heading about-v2-section-title">Vision &amp; Mission</h2>
+          </FadeUp>
+
+          <div className="about-v2-vm-grid">
+            <FadeUp className="about-v2-card about-v2-vm-card">
+              <span className="about-teal-eyebrow">Our Vision</span>
+              <h3 className="about-v2-card-title">Accessible Pharmaceutical Quality</h3>
+              <p className="about-v2-card-copy">
+                To provide high-quality and affordable pharmaceutical products to our clients
+                across domestic and international markets.
+              </p>
+            </FadeUp>
+
+            <FadeUp delay={0.08} className="about-v2-card about-v2-vm-card">
+              <span className="about-teal-eyebrow">Our Mission</span>
+              <h3 className="about-v2-card-title">Enduring Global Partnerships</h3>
+              <p className="about-v2-card-copy">
+                To establish long-term, mutually beneficial relationships grounded in trust,
+                transparency, ethics, and regulatory compliance.
+              </p>
+            </FadeUp>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. COMMITMENT CLOSING BANNER */}
+      <section className="about-v2-banner-section">
+        <div className="container">
+          <FadeUp className="about-v2-banner">
+            <span className="about-v2-banner-eyebrow">Continuous Standards</span>
+            <h2 className="display-heading about-v2-banner-title">Commitment to Excellence</h2>
+            <p className="about-v2-banner-copy">
+              Every product we supply meets stringent pharmaceutical quality standards, backed by
+              reliable execution and market insight.
+            </p>
+            <Link to="/#contact" className="about-v2-banner-btn">
+              Contact Us
+            </Link>
+          </FadeUp>
+        </div>
+      </section>
+    </div>
   );
 }
