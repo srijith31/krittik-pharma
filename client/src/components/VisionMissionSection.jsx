@@ -62,6 +62,49 @@ const MARKETS = [
   { name: 'Vietnam', lon: 106.63, lat: 10.82, lift: 18 },
 ];
 
+// Deterministic pharmaceutical pellets/granules packed inside the capsule
+const CAPSULE_GRANULES = (() => {
+  const rows = [
+    { y: 198, cols: [122, 134, 146, 158] },
+    { y: 186, cols: [110, 122, 134, 146, 158, 170] },
+    { y: 174, cols: [104, 116, 128, 140, 152, 164, 176] },
+    { y: 162, cols: [104, 116, 128, 140, 152, 164, 176] },
+    { y: 150, cols: [106, 118, 130, 142, 154, 166, 175] },
+    { y: 138, cols: [104, 116, 128, 140, 152, 164, 176] },
+    { y: 126, cols: [106, 118, 130, 142, 154, 166, 175] },
+    { y: 114, cols: [104, 116, 128, 140, 152, 164, 176] },
+    { y: 102, cols: [106, 118, 130, 142, 154, 166, 175] },
+    { y: 90, cols: [104, 116, 128, 140, 152, 164, 176] },
+    { y: 78, cols: [106, 118, 130, 142, 154, 166, 175] },
+    { y: 66, cols: [110, 122, 134, 146, 158, 170] },
+    { y: 55, cols: [118, 130, 142, 154, 164] },
+  ];
+  const fills = ['url(#granuleGold)', 'url(#granuleIvory)', 'url(#granuleGoldLight)', 'url(#granuleTeal)'];
+  const list = [];
+  let idx = 0;
+  rows.forEach((row, rIdx) => {
+    row.cols.forEach((cx, cIdx) => {
+      const jitterX = ((idx * 7) % 5) - 2;
+      const jitterY = ((idx * 3) % 5) - 2;
+      const r = 4.6 + ((idx * 5) % 3) * 0.45;
+      const fill = fills[(idx + rIdx + cIdx) % fills.length];
+      // Bottom rows settle first (1.65s), top rows cascade slightly later (up to 4.1s)
+      const settleDelay = 1.65 + (rows.length - 1 - rIdx) * 0.16 + ((cIdx % 3) * 0.04);
+      list.push({
+        id: `g-${idx}`,
+        cx: cx + jitterX,
+        cy: row.y + jitterY,
+        r,
+        fill,
+        delay: Number(settleDelay.toFixed(2)),
+        drift: ((idx % 2 === 0 ? 1 : -1) * (1.2 + (idx % 3) * 0.5)),
+      });
+      idx += 1;
+    });
+  });
+  return list;
+})();
+
 export default function VisionMissionSection() {
   const sectionRef = useRef(null);
   const reducedMotion = useReducedMotion();
@@ -253,6 +296,26 @@ export default function VisionMissionSection() {
                       <stop offset="50%" stopColor="#ffffff" stopOpacity="0.45" />
                       <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
                     </linearGradient>
+                    <radialGradient id="granuleGold" cx="35%" cy="32%" r="65%">
+                      <stop offset="0%" stopColor="#fae0a8" />
+                      <stop offset="55%" stopColor="#d4892a" />
+                      <stop offset="100%" stopColor="#935610" />
+                    </radialGradient>
+                    <radialGradient id="granuleGoldLight" cx="35%" cy="32%" r="65%">
+                      <stop offset="0%" stopColor="#fff4d6" />
+                      <stop offset="55%" stopColor="#e5aa54" />
+                      <stop offset="100%" stopColor="#b2701c" />
+                    </radialGradient>
+                    <radialGradient id="granuleIvory" cx="35%" cy="32%" r="65%">
+                      <stop offset="0%" stopColor="#ffffff" />
+                      <stop offset="60%" stopColor="#efe5d2" />
+                      <stop offset="100%" stopColor="#c4b296" />
+                    </radialGradient>
+                    <radialGradient id="granuleTeal" cx="35%" cy="32%" r="65%">
+                      <stop offset="0%" stopColor="#8ce6dc" />
+                      <stop offset="55%" stopColor="#14847a" />
+                      <stop offset="100%" stopColor="#094842" />
+                    </radialGradient>
                   </defs>
 
                   <g transform="rotate(34 140 116)">
@@ -302,73 +365,49 @@ export default function VisionMissionSection() {
                       </motion.text>
                     </motion.g>
 
-                    {/* 95% Gold Liquid Fill with dual waves, surface line & rising bubbles */}
+                    {/* Pharmaceutical Granules / Pellets cascading & settling inside capsule */}
                     <g clipPath="url(#vmCapsuleClip)">
                       <motion.g
-                        initial={reducedMotion ? { y: 28 } : { y: 210 }}
-                        animate={hasEntered ? { y: 28 } : { y: 210 }}
-                        transition={{
-                          duration: reducedMotion ? 0 : 2.9,
-                          delay: reducedMotion ? 0 : 1.75,
-                          ease: EASE_LUXURY,
-                        }}
+                        animate={{ rotate: sloshDeg * 0.45 }}
+                        transition={{ type: 'spring', stiffness: 130, damping: 14 }}
+                        style={{ transformOrigin: '140px 128px' }}
                       >
-                        <motion.g
-                          animate={{ rotate: sloshDeg }}
-                          transition={{ type: 'spring', stiffness: 120, damping: 14 }}
-                          style={{ transformOrigin: '140px 28px' }}
-                        >
-                          {/* Back wave layer */}
-                          <motion.path
-                            d="M 40 6 Q 90 -6 140 6 T 240 6 L 240 225 L 40 225 Z"
-                            fill="rgba(243, 192, 107, 0.52)"
-                            animate={animateActive ? { x: [-22, 22, -22] } : undefined}
-                            transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
-                          />
-                          {/* Front wave layer */}
-                          <motion.path
-                            d="M 40 8 Q 90 18 140 8 T 240 8 L 240 225 L 40 225 Z"
-                            fill="url(#vmLiquidGrad)"
-                            animate={animateActive ? { x: [18, -18, 18] } : undefined}
-                            transition={{ duration: 2.9, repeat: Infinity, ease: 'easeInOut' }}
-                          />
-                          {/* Bright liquid surface meniscus line */}
-                          <motion.path
-                            d="M 40 8 Q 90 18 140 8 T 240 8"
-                            fill="none"
-                            stroke="#fff3d6"
-                            strokeWidth="1.8"
-                            opacity="0.85"
-                            animate={animateActive ? { x: [18, -18, 18] } : undefined}
-                            transition={{ duration: 2.9, repeat: Infinity, ease: 'easeInOut' }}
-                          />
-
-                          {/* Rising micro-bubbles */}
+                        {CAPSULE_GRANULES.map((g) => (
                           <motion.circle
-                            cx="122"
-                            cy="115"
-                            r="2.8"
-                            fill="rgba(255,255,255,0.6)"
-                            animate={animateActive ? { y: [0, -85], opacity: [0, 0.85, 0] } : undefined}
-                            transition={{ duration: 2.6, repeat: Infinity, delay: 0.2 }}
+                            key={g.id}
+                            cx={g.cx}
+                            cy={g.cy}
+                            r={g.r}
+                            fill={g.fill}
+                            initial={
+                              reducedMotion
+                                ? { y: 0, opacity: 1, scale: 1 }
+                                : { y: -115, opacity: 0, scale: 0.7 }
+                            }
+                            animate={
+                              hasEntered
+                                ? {
+                                    y: animateActive ? [0, g.drift, 0] : 0,
+                                    opacity: 1,
+                                    scale: 1,
+                                  }
+                                : { y: -115, opacity: 0, scale: 0.7 }
+                            }
+                            transition={
+                              reducedMotion
+                                ? { duration: 0 }
+                                : {
+                                    y: {
+                                      duration: 0.72,
+                                      delay: g.delay,
+                                      ease: EASE_LUXURY,
+                                    },
+                                    opacity: { duration: 0.35, delay: g.delay },
+                                    scale: { duration: 0.4, delay: g.delay },
+                                  }
+                            }
                           />
-                          <motion.circle
-                            cx="154"
-                            cy="135"
-                            r="2.1"
-                            fill="rgba(255,255,255,0.55)"
-                            animate={animateActive ? { y: [0, -95], opacity: [0, 0.8, 0] } : undefined}
-                            transition={{ duration: 3.1, repeat: Infinity, delay: 0.9 }}
-                          />
-                          <motion.circle
-                            cx="138"
-                            cy="152"
-                            r="3.2"
-                            fill="rgba(255,255,255,0.5)"
-                            animate={animateActive ? { y: [0, -105], opacity: [0, 0.75, 0] } : undefined}
-                            transition={{ duration: 2.8, repeat: Infinity, delay: 1.5 }}
-                          />
-                        </motion.g>
+                        ))}
                       </motion.g>
 
                       {/* Sweeping glass glare */}
