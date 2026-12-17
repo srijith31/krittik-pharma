@@ -550,143 +550,19 @@ export default function VisionMissionSection() {
               />
                 </div>
 
-                {/* Crystalline White API Powder Mound beside Capsule */}
+                {/* Photorealistic API Powder Mound beside Capsule */}
                 <motion.div
                   className="vm-api-powder-wrap"
                   initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                   animate={hasEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                   transition={{ duration: 0.75, delay: reducedMotion ? 0 : 1.4, ease: EASE_LUXURY }}
                 >
-                  <svg
-                    viewBox="0 0 200 136"
-                    className="vm-api-powder-svg"
-                    role="img"
-                    aria-label="Beige to light pink crystalline API powder sprinkled around a glass dish"
-                  >
-                    <defs>
-                      <linearGradient id="apiPowderLit" x1="15%" y1="10%" x2="85%" y2="95%">
-                        <stop offset="0%" stopColor="#fff8f4" />
-                        <stop offset="45%" stopColor="#f4dfd7" />
-                        <stop offset="100%" stopColor="#e4bfb6" />
-                      </linearGradient>
-                      <linearGradient id="apiPowderShade" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#ebd0c7" />
-                        <stop offset="100%" stopColor="#d4a79d" />
-                      </linearGradient>
-                      <radialGradient id="apiDustHalo" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stopColor="#f2d6ce" stopOpacity="0.48" />
-                        <stop offset="65%" stopColor="#e8c3b9" stopOpacity="0.18" />
-                        <stop offset="100%" stopColor="#e8c3b9" stopOpacity="0" />
-                      </radialGradient>
-                      <linearGradient id="apiDishRim" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#0f766e" stopOpacity="0.35" />
-                        <stop offset="50%" stopColor="#ffffff" stopOpacity="0.85" />
-                        <stop offset="100%" stopColor="#0f766e" stopOpacity="0.35" />
-                      </linearGradient>
-                      <radialGradient id="apiDishShadow" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stopColor="#2c221b" stopOpacity="0.2" />
-                        <stop offset="100%" stopColor="#2c221b" stopOpacity="0" />
-                      </radialGradient>
-                    </defs>
-
-                    {/* Soft spreaded powder dust halo on surface */}
-                    <ellipse cx="98" cy="108" rx="88" ry="18" fill="url(#apiDustHalo)" />
-
-                    {/* Soft surface shadow under glass dish */}
-                    <ellipse cx="100" cy="106" rx="70" ry="11" fill="url(#apiDishShadow)" />
-
-                    {/* Glass Petri Dish Back Rim */}
-                    <ellipse
-                      cx="100"
-                      cy="90"
-                      rx="64"
-                      ry="15"
-                      fill="rgba(255, 255, 255, 0.35)"
-                      stroke="url(#apiDishRim)"
-                      strokeWidth="1.4"
-                    />
-
-                    {/* Main API Powder Mound (Beige to Light Pink) */}
-                    <path
-                      d="M 40 91 Q 62 72 78 50 Q 92 28 100 26 Q 108 28 122 50 Q 138 72 160 91 Q 100 103 40 91 Z"
-                      fill="url(#apiPowderLit)"
-                    />
-                    <path
-                      d="M 100 26 Q 108 28 122 50 Q 138 72 160 91 Q 126 99 98 97 Q 105 66 100 26 Z"
-                      fill="url(#apiPowderShade)"
-                      opacity="0.76"
-                    />
-
-                    {/* Fine ridge & crystalline texture highlights on powder */}
-                    <path
-                      d="M 56 84 Q 78 62 98 32"
-                      fill="none"
-                      stroke="#fffaf7"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      opacity="0.85"
-                    />
-                    <path
-                      d="M 76 86 Q 90 68 102 46"
-                      fill="none"
-                      stroke="#fffaf7"
-                      strokeWidth="1.1"
-                      strokeLinecap="round"
-                      opacity="0.7"
-                    />
-
-                    {/* Glass Petri Dish Front Wall & Rim */}
-                    <path
-                      d="M 36 90 L 36 97 A 64 15 0 0 0 164 97 L 164 90 A 64 15 0 0 1 36 90 Z"
-                      fill="rgba(255, 255, 255, 0.28)"
-                      stroke="url(#apiDishRim)"
-                      strokeWidth="1.2"
-                    />
-                    <path
-                      d="M 38 92 A 62 14 0 0 0 162 92"
-                      fill="none"
-                      stroke="rgba(255, 255, 255, 0.72)"
-                      strokeWidth="1.3"
-                    />
-
-                    {/* Sprinkled & spreaded beige-to-light-pink powder grains around dish */}
-                    <circle cx="86" cy="54" r="1.2" fill="#fffaf7" />
-                    <circle cx="94" cy="40" r="1.1" fill="#fffaf7" />
-                    <circle cx="74" cy="70" r="1.1" fill="#f7e7e2" />
-                    <circle cx="114" cy="64" r="1" fill="#fff5f1" opacity="0.9" />
-                    <circle cx="128" cy="78" r="1.2" fill="#f3dad3" opacity="0.85" />
-
-                    {/* Left spreaded sprinkle trail */}
-                    <circle cx="28" cy="99" r="1.8" fill="#f2dad3" />
-                    <circle cx="21" cy="103" r="1.4" fill="#e6bfb6" />
-                    <circle cx="15" cy="97" r="1.1" fill="#f6e5df" />
-                    <circle cx="10" cy="107" r="1.5" fill="#e8c4bc" />
-                    <circle cx="26" cy="109" r="1.2" fill="#fff6f2" />
-                    <circle cx="33" cy="105" r="1.7" fill="#ebd0c8" />
-                    <circle cx="18" cy="112" r="1" fill="#dfB6ad" />
-                    <circle cx="6" cy="102" r="0.9" fill="#f5e2dc" />
-                    <circle cx="38" cy="113" r="1.3" fill="#e9c5bd" />
-
-                    {/* Front spreaded sprinkle grains */}
-                    <circle cx="52" cy="116" r="1.5" fill="#f2dad3" />
-                    <circle cx="64" cy="119" r="1.1" fill="#e5beb5" />
-                    <circle cx="78" cy="118" r="1.4" fill="#f7e8e2" />
-                    <circle cx="92" cy="121" r="1.2" fill="#e8c4bc" />
-                    <circle cx="106" cy="119" r="1.6" fill="#f4dfd8" />
-                    <circle cx="122" cy="118" r="1.1" fill="#e3bab1" />
-                    <circle cx="136" cy="116" r="1.4" fill="#f6e6e0" />
-                    <circle cx="148" cy="113" r="1.2" fill="#e8c4bc" />
-
-                    {/* Right spreaded sprinkle trail */}
-                    <circle cx="168" cy="100" r="1.7" fill="#f3dcd5" />
-                    <circle cx="174" cy="105" r="1.3" fill="#e5beb5" />
-                    <circle cx="182" cy="99" r="1.1" fill="#f8eae5" />
-                    <circle cx="178" cy="111" r="1.5" fill="#e8c5bd" />
-                    <circle cx="188" cy="107" r="1.2" fill="#f2dad3" />
-                    <circle cx="192" cy="102" r="0.9" fill="#e2b9b0" />
-                    <circle cx="162" cy="109" r="1.6" fill="#edd3cb" />
-                    <circle cx="170" cy="114" r="1" fill="#f7e8e3" />
-                  </svg>
+                  <img
+                    src="/images/api-powder-mound.jpg"
+                    alt="Warm cream-beige to light blush-pink pharmaceutical API powder"
+                    className="vm-api-powder-img"
+                    loading="lazy"
+                  />
                   <span className="vm-api-powder-label">API Powder</span>
                 </motion.div>
               </div>

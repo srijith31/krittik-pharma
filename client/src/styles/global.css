@@ -2022,15 +2022,18 @@ img {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  width: 148px;
+  width: 190px;
   flex-shrink: 0;
   margin-bottom: 6px;
 }
 
-.vm-api-powder-svg {
+.vm-api-powder-img {
   width: 100%;
   height: auto;
   display: block;
+  mix-blend-mode: multiply;
+  margin-top: -12px;
+  margin-bottom: -14px;
 }
 
 .vm-api-powder-label {
@@ -2430,6 +2433,13 @@ img {
 
 [data-theme='dark'] .vm-map-dot {
   fill: rgba(194, 180, 166, 0.35);
+}
+
+[data-theme='dark'] .vm-api-powder-img {
+  mix-blend-mode: normal;
+  -webkit-mask-image: radial-gradient(ellipse 64% 52% at 50% 56%, #000 45%, transparent 96%);
+  mask-image: radial-gradient(ellipse 64% 52% at 50% 56%, #000 45%, transparent 96%);
+  filter: brightness(0.92) contrast(1.06);
 }
 
 @media (max-width: 900px) {
