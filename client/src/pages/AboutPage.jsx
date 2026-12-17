@@ -2,46 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { FadeUp } from '../components/MotionPrimitives';
 import IndiaSupplyMap from '../components/IndiaSupplyMap';
+import ExpertiseMoleculeSection from '../components/ExpertiseMoleculeSection';
 
 const STATS = [
   { value: '530+', label: 'Pharmaceutical Products' },
   { value: 'US-FDA & WHO', label: 'Approved GMP Plants' },
   { value: '4', label: 'Core Product Verticals' },
   { value: 'Pan-India & Global', label: 'Sourcing & Supply Network' },
-];
-
-const EXPERTISE_CARDS = [
-  {
-    title: 'Pan-India Distribution',
-    copy: 'A robust distribution network covering all major pharmaceutical manufacturing hubs across India.',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" />
-        <circle cx="12" cy="10" r="2.5" />
-      </svg>
-    ),
-  },
-  {
-    title: 'GMP & Regulatory Approvals',
-    copy: 'Collaboration with GMP-certified facilities approved by leading health authorities including US-FDA and WHO.',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 3 4 6.5v5.5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6.5L12 3Z" />
-        <path d="m9 12 2 2 4-4" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Domestic & Global Reach',
-    copy: 'Consistent sourcing and supply coordination delivering quality pharmaceutical materials to domestic and international markets.',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18" />
-        <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" />
-      </svg>
-    ),
-  },
 ];
 
 export default function AboutPage() {
@@ -84,25 +51,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. EXPERTISE CARD GRID */}
-      <section className="about-v2-section">
-        <div className="container">
-          <FadeUp className="about-v2-section-head">
-            <span className="about-teal-eyebrow">Distribution &amp; Quality</span>
-            <h2 className="display-heading about-v2-section-title">Our Expertise</h2>
-          </FadeUp>
-
-          <div className="about-v2-expertise-grid">
-            {EXPERTISE_CARDS.map((card, idx) => (
-              <FadeUp key={card.title} delay={idx * 0.08} className="about-v2-card">
-                <div className="about-v2-card-icon">{card.icon}</div>
-                <h3 className="about-v2-card-title">{card.title}</h3>
-                <p className="about-v2-card-copy">{card.copy}</p>
-              </FadeUp>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 3. INTERACTIVE EXPERTISE MOLECULE */}
+      <ExpertiseMoleculeSection />
 
       {/* 4. VISION & MISSION SIDE-BY-SIDE */}
       <section className="about-v2-section about-v2-section-alt">
