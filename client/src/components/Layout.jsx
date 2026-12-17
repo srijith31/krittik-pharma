@@ -308,8 +308,7 @@ export function LuxuryFooter() {
 
         <div className="footer-bottom">
           <div>
-            Copyright &copy; 2026 Krittik Pharma - All Rights Reserved. &middot; Developed by Mendwave
-            Technologies
+            Copyright &copy; 2026 Krittik Pharma - All Rights Reserved.
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <a
