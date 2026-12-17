@@ -1745,4 +1745,28 @@ export const combinationProducts = [
     strengthMg: "150 + 0.50",
     fillWeightMg: "—",
   },
+  {
+    sno: 74,
+    name: "Atorvastatin, Clopidogrel and Aspirin EC Pellets",
+    strengthMg: "20 + 75 + 75",
+    fillWeightMg: "—",
+  },
+  {
+    sno: 75,
+    name: "Atorvastatin, Clopidogrel and Aspirin EC Pellets",
+    strengthMg: "10 + 75 + 75",
+    fillWeightMg: "—",
+  },
+  {
+    sno: 76,
+    name: "Alpha Lipoic Acid, Pregabalin SR and Methylcobalamin Pellets",
+    strengthMg: "100 + 75 + 750mcg",
+    fillWeightMg: "—",
+  },
+  {
+    sno: 77,
+    name: "Alpha Lipoic Acid, Pregabalin SR and Methylcobalamin Pellets",
+    strengthMg: "100 + 75 + 1500mcg",
+    fillWeightMg: "—",
+  },
 ];
