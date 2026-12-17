@@ -1,171 +1,183 @@
-import React, { useMemo, useRef, useState } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'framer-motion';
-import { geoNaturalEarth1, geoPath } from 'd3-geo';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { geoEquirectangular } from 'd3-geo';
 import { feature } from 'topojson-client';
 import countries110m from 'world-atlas/countries-110m.json';
+import worldMapDots from '../data/worldMapDots.json';
 import { EASE_LUXURY, FadeUp } from './MotionPrimitives';
 
-const VISION_TAGS = ['High quality', 'Affordable', 'Domestic & international'];
+const VISION_CHIPS = [
+  { id: 'quality', label: 'High quality', delay: 2.35 },
+  { id: 'affordable', label: 'Affordable', delay: 3.15 },
+  { id: 'reach', label: 'Domestic & international', delay: 3.95 },
+];
 
 const MISSION_VALUES = [
   {
     id: 'trust',
     label: 'Trust',
-    x: 92,
-    y: 52,
-    textAnchor: 'middle',
-    labelDx: 0,
+    x: 84,
+    y: 48,
     labelDy: 24,
     summary: 'Consistent sourcing and reliable commitments that partners can count on.',
+    delay: 0.15,
   },
   {
     id: 'transparency',
     label: 'Transparency',
-    x: 268,
-    y: 52,
-    textAnchor: 'middle',
-    labelDx: 0,
+    x: 276,
+    y: 48,
     labelDy: 24,
     summary: 'Clear documentation, open communication, and full visibility at every stage.',
+    delay: 0.35,
   },
   {
     id: 'ethics',
     label: 'Ethics',
-    x: 92,
-    y: 204,
-    textAnchor: 'middle',
-    labelDx: 0,
-    labelDy: -18,
+    x: 84,
+    y: 192,
+    labelDy: -20,
     summary: 'Principled business conduct and fair, long-term stakeholder relationships.',
+    delay: 0.55,
   },
   {
     id: 'compliance',
     label: 'Compliance',
-    x: 268,
-    y: 204,
-    textAnchor: 'middle',
-    labelDx: 0,
-    labelDy: -18,
+    x: 276,
+    y: 192,
+    labelDy: -20,
     summary: 'Strict adherence to GMP, US-FDA, WHO, and international regulatory standards.',
+    delay: 0.75,
   },
 ];
 
-const HUB = { x: 180, y: 128 };
+const HUB = { x: 180, y: 120 };
 
-const EXPORT_DESTINATIONS = [
-  { id: 'uae', label: 'UAE', coords: [55.27, 25.2], lift: 22 },
-  { id: 'nigeria', label: 'Nigeria', coords: [3.38, 6.52], lift: 26 },
-  { id: 'uk', label: 'UK', coords: [-0.13, 51.51], lift: 44 },
-  { id: 'usa', label: 'USA', coords: [-74.0, 40.71], lift: 68 },
-  { id: 'brazil', label: 'Brazil', coords: [-46.63, -23.55], lift: 34 },
-  { id: 'vietnam', label: 'Vietnam', coords: [106.63, 10.82], lift: 22 },
+const MARKETS = [
+  { name: 'UAE', lon: 55.27, lat: 25.2, lift: 18 },
+  { name: 'Nigeria', lon: 3.38, lat: 6.52, lift: 24 },
+  { name: 'UK', lon: -0.13, lat: 51.51, lift: 38 },
+  { name: 'USA', lon: -74.0, lat: 40.71, lift: 56 },
+  { name: 'Brazil', lon: -46.63, lat: -23.55, lift: 30 },
+  { name: 'Vietnam', lon: 106.63, lat: 10.82, lift: 18 },
 ];
-
-function TiltCard({ className, children, reducedMotion }) {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-
-  const handleMove = (e) => {
-    if (reducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -py * 4.5, ry: px * 4.5 });
-  };
-
-  return (
-    <motion.article
-      className={className}
-      onMouseMove={handleMove}
-      onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-      animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
-      transition={{ type: 'spring', stiffness: 220, damping: 22 }}
-      style={{ transformStyle: 'preserve-3d', transformPerspective: 950 }}
-    >
-      {children}
-    </motion.article>
-  );
-}
 
 export default function VisionMissionSection() {
   const sectionRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const [hasEntered, setHasEntered] = useState(false);
   const [activeValueId, setActiveValueId] = useState('trust');
+  const [activeMarket, setActiveMarket] = useState(null);
   const [missionTab, setMissionTab] = useState('values');
   const [replayKey, setReplayKey] = useState(0);
+  const [sloshDeg, setSloshDeg] = useState(0);
+  const [litChips, setLitChips] = useState(0);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start 88%', 'center 42%'],
-  });
+  // Trigger Vision & Mission sequence once when scrolled into view
+  useEffect(() => {
+    if (reducedMotion) {
+      setHasEntered(true);
+      setLitChips(3);
+      return;
+    }
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 22,
-    mass: 0.5,
-  });
+    const el = sectionRef.current;
+    if (!el) return;
 
-  // Two halves start slightly apart and join cleanly on scroll
-  const leftHalfShift = useTransform(smoothProgress, [0, 0.55], [-26, 0]);
-  const rightHalfShift = useTransform(smoothProgress, [0, 0.55], [26, 0]);
-  const sparkOpacity = useTransform(smoothProgress, [0.46, 0.58, 0.74], [0, 1, 0]);
-  const sparkScale = useTransform(smoothProgress, [0.46, 0.62], [0.5, 1.35]);
-  // Liquid rises inside the capsule as user scrolls
-  const liquidY = useTransform(smoothProgress, [0.15, 0.95], [156, 26]);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
+
+  // Light up 3 chips sequentially during the 5s fill sequence
+  useEffect(() => {
+    if (!hasEntered || reducedMotion) return;
+    setLitChips(0);
+    const timers = VISION_CHIPS.map((chip, idx) =>
+      setTimeout(() => setLitChips(idx + 1), chip.delay * 1000)
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [hasEntered, replayKey, reducedMotion]);
+
+  // Scroll-speed liquid slosh (tilts briefly with scroll velocity, settles to 0)
+  useEffect(() => {
+    if (reducedMotion) return;
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let settleTimer = null;
+
+    const onScroll = () => {
+      const now = performance.now();
+      const dy = window.scrollY - lastY;
+      const dt = Math.max(16, now - lastT);
+      const velocity = dy / dt;
+      const clamped = Math.max(-10, Math.min(10, velocity * 7));
+      setSloshDeg(clamped);
+      lastY = window.scrollY;
+      lastT = now;
+
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => setSloshDeg(0), 140);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(settleTimer);
+    };
+  }, [reducedMotion]);
 
   const activeValue =
     MISSION_VALUES.find((v) => v.id === activeValueId) || MISSION_VALUES[0];
 
-  const miniMap = useMemo(() => {
-    const w = 360;
-    const h = 220;
-    const allFeatures = feature(countries110m, countries110m.objects.countries).features.filter(
+  const mapData = useMemo(() => {
+    const features = feature(countries110m, countries110m.objects.countries).features.filter(
       (f) => f.id !== '010'
     );
-    const projection = geoNaturalEarth1().fitExtent(
+    const projection = geoEquirectangular().fitExtent(
       [
-        [8, 12],
-        [w - 8, h - 12],
+        [6, 8],
+        [worldMapDots.width - 6, worldMapDots.height - 8],
       ],
-      { type: 'FeatureCollection', features: allFeatures }
+      { type: 'FeatureCollection', features }
     );
-    const pathGen = geoPath(projection);
-    const hyd = projection([78.4867, 17.385]) || [245, 105];
 
-    const routes = EXPORT_DESTINATIONS.map((dest) => {
-      const end = projection(dest.coords) || [180, 100];
+    const hyd = projection([78.4867, 17.385]) || [280, 92];
+    const routes = MARKETS.map((m, idx) => {
+      const end = projection([m.lon, m.lat]) || [200, 100];
       const mx = (hyd[0] + end[0]) / 2;
-      const my = (hyd[1] + end[1]) / 2 - dest.lift;
+      const my = (hyd[1] + end[1]) / 2 - m.lift;
       return {
-        ...dest,
+        ...m,
         endX: end[0],
         endY: end[1],
         d: `M ${hyd[0].toFixed(1)} ${hyd[1].toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${end[0].toFixed(1)} ${end[1].toFixed(1)}`,
+        delay: 0.15 + idx * 0.18,
       };
     });
 
-    return {
-      w,
-      h,
-      countries: allFeatures.map((f, idx) => ({
-        id: f.id || idx,
-        isIndia: f.id === '356',
-        d: pathGen(f) || '',
-      })),
-      hyd: { x: hyd[0], y: hyd[1] },
-      routes,
-    };
+    return { hyd: { x: hyd[0], y: hyd[1] }, routes };
   }, []);
 
   const handleReplay = () => {
+    setHasEntered(false);
+    setLitChips(0);
     setReplayKey((k) => k + 1);
+    requestAnimationFrame(() => {
+      setTimeout(() => setHasEntered(true), 40);
+    });
   };
+
+  const animateActive = hasEntered && !reducedMotion;
 
   return (
     <section
@@ -191,204 +203,387 @@ export default function VisionMissionSection() {
           </button>
         </div>
 
-        <div key={replayKey} className="about-v2-vm-grid">
-          {/* LEFT CARD: OUR VISION (GLASS LIQUID CAPSULE) */}
-          <TiltCard className="about-v2-card vm-card" reducedMotion={reducedMotion}>
-            <span className="about-teal-eyebrow">Our Vision</span>
-            <h3 className="about-v2-card-title">Accessible Pharmaceutical Quality</h3>
+        <div key={replayKey} className="about-v2-vm-grid vm-equal-grid">
+          {/* VISION CARD */}
+          <article className="about-v2-card vm-card">
+            <div className="vm-card-label-row">
+              <span className="about-teal-eyebrow vm-label-inline">Our Vision</span>
+            </div>
+            <h3 className="about-v2-card-title vm-card-heading">
+              Accessible Pharmaceutical Quality
+            </h3>
 
-            <div className="vm-capsule-stage" aria-hidden="true">
+            <div className="vm-capsule-stage">
               <motion.div
                 className="vm-capsule-float"
-                animate={reducedMotion ? undefined : { y: [0, -7, 0] }}
-                transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut' }}
+                animate={
+                  animateActive
+                    ? { y: [0, -7, 0], rotate: [-1.2, 1.2, -1.2] }
+                    : { y: 0, rotate: 0 }
+                }
+                transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <svg viewBox="0 0 280 240" className="vm-capsule-svg">
+                <svg
+                  viewBox="0 0 280 232"
+                  className="vm-capsule-svg"
+                  role="img"
+                  aria-label="Two-part glass pharmaceutical capsule joining Domestic and International halves and filling with golden liquid"
+                >
                   <defs>
-                    <clipPath id="visionCapsuleClip">
-                      <rect x="92" y="22" width="96" height="196" rx="48" />
+                    <clipPath id="vmCapsuleClip">
+                      <rect x="92" y="18" width="96" height="196" rx="48" />
                     </clipPath>
-                    <linearGradient id="capsuleLiquidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#e5a952" />
-                      <stop offset="55%" stopColor="#d4892a" />
-                      <stop offset="100%" stopColor="#b56c18" />
+                    <linearGradient id="vmTealHalfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#0b4f4a" stopOpacity="0.88" />
+                      <stop offset="45%" stopColor="#14847a" stopOpacity="0.72" />
+                      <stop offset="100%" stopColor="#093f3b" stopOpacity="0.9" />
                     </linearGradient>
-                    <linearGradient id="capsuleGlassRim" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#0f766e" stopOpacity="0.65" />
-                      <stop offset="50%" stopColor="#2dd4bf" stopOpacity="0.3" />
-                      <stop offset="100%" stopColor="#0f766e" stopOpacity="0.7" />
+                    <linearGradient id="vmGoldHalfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#b87324" stopOpacity="0.86" />
+                      <stop offset="45%" stopColor="#e5a952" stopOpacity="0.74" />
+                      <stop offset="100%" stopColor="#9c5e17" stopOpacity="0.9" />
+                    </linearGradient>
+                    <linearGradient id="vmLiquidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#f3c06b" />
+                      <stop offset="55%" stopColor="#d4892a" />
+                      <stop offset="100%" stopColor="#a66012" />
+                    </linearGradient>
+                    <linearGradient id="vmGlareGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+                      <stop offset="50%" stopColor="#ffffff" stopOpacity="0.45" />
+                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
                     </linearGradient>
                   </defs>
 
-                  <g transform="rotate(36 140 120)">
-                    {/* Top half (Domestic) */}
-                    <motion.g style={reducedMotion ? undefined : { y: leftHalfShift }}>
-                      <rect
-                        x="92"
-                        y="22"
-                        width="96"
-                        height="98"
-                        rx="48"
-                        className="vm-capsule-shell"
+                  <g transform="rotate(34 140 116)">
+                    {/* Top Teal Half (Domestic) */}
+                    <motion.g
+                      initial={reducedMotion ? { y: 0 } : { y: -32 }}
+                      animate={hasEntered ? { y: 0 } : { y: -32 }}
+                      transition={{ duration: 1.35, ease: EASE_LUXURY }}
+                    >
+                      <path
+                        d="M 92 116 L 92 66 A 48 48 0 0 1 188 66 L 188 116 Z"
+                        fill="url(#vmTealHalfGrad)"
                       />
+                      <motion.text
+                        x="140"
+                        y="76"
+                        textAnchor="middle"
+                        className="vm-half-label"
+                        initial={reducedMotion ? { opacity: 0 } : { opacity: 1 }}
+                        animate={hasEntered ? { opacity: [1, 1, 0] } : { opacity: 1 }}
+                        transition={{ duration: 1.9, times: [0, 0.72, 1] }}
+                      >
+                        Domestic
+                      </motion.text>
                     </motion.g>
 
-                    {/* Bottom half (International) */}
-                    <motion.g style={reducedMotion ? undefined : { y: rightHalfShift }}>
-                      <rect
-                        x="92"
-                        y="120"
-                        width="96"
-                        height="98"
-                        rx="48"
-                        className="vm-capsule-shell"
+                    {/* Bottom Gold Half (International) */}
+                    <motion.g
+                      initial={reducedMotion ? { y: 0 } : { y: 32 }}
+                      animate={hasEntered ? { y: 0 } : { y: 32 }}
+                      transition={{ duration: 1.35, ease: EASE_LUXURY }}
+                    >
+                      <path
+                        d="M 92 116 L 188 116 L 188 166 A 48 48 0 0 1 92 166 Z"
+                        fill="url(#vmGoldHalfGrad)"
                       />
+                      <motion.text
+                        x="140"
+                        y="162"
+                        textAnchor="middle"
+                        className="vm-half-label"
+                        initial={reducedMotion ? { opacity: 0 } : { opacity: 1 }}
+                        animate={hasEntered ? { opacity: [1, 1, 0] } : { opacity: 1 }}
+                        transition={{ duration: 1.9, times: [0, 0.72, 1] }}
+                      >
+                        International
+                      </motion.text>
                     </motion.g>
 
-                    {/* Scroll-driven liquid fill inside capsule */}
-                    <g clipPath="url(#visionCapsuleClip)">
-                      <motion.g style={{ y: reducedMotion ? 36 : liquidY }}>
-                        <path
-                          d="M 70 8 Q 105 -4 140 8 T 210 8 L 210 220 L 70 220 Z"
-                          fill="url(#capsuleLiquidGrad)"
-                        />
-                        {!reducedMotion && (
+                    {/* 95% Gold Liquid Fill with dual waves, surface line & rising bubbles */}
+                    <g clipPath="url(#vmCapsuleClip)">
+                      <motion.g
+                        initial={reducedMotion ? { y: 28 } : { y: 210 }}
+                        animate={hasEntered ? { y: 28 } : { y: 210 }}
+                        transition={{
+                          duration: reducedMotion ? 0 : 2.9,
+                          delay: reducedMotion ? 0 : 1.75,
+                          ease: EASE_LUXURY,
+                        }}
+                      >
+                        <motion.g
+                          animate={{ rotate: sloshDeg }}
+                          transition={{ type: 'spring', stiffness: 120, damping: 14 }}
+                          style={{ transformOrigin: '140px 28px' }}
+                        >
+                          {/* Back wave layer */}
                           <motion.path
-                            d="M 70 8 Q 105 18 140 8 T 210 8 L 210 220 L 70 220 Z"
-                            fill="rgba(255, 232, 188, 0.28)"
-                            animate={{ x: [-18, 18, -18] }}
-                            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+                            d="M 40 6 Q 90 -6 140 6 T 240 6 L 240 225 L 40 225 Z"
+                            fill="rgba(243, 192, 107, 0.52)"
+                            animate={animateActive ? { x: [-22, 22, -22] } : undefined}
+                            transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
                           />
-                        )}
-                        {/* Rising micro-bubbles */}
-                        <circle cx="122" cy="52" r="3" fill="rgba(255,255,255,0.55)" />
-                        <circle cx="154" cy="78" r="2.2" fill="rgba(255,255,255,0.48)" />
-                        <circle cx="136" cy="108" r="3.4" fill="rgba(255,255,255,0.42)" />
-                        <circle cx="160" cy="134" r="2" fill="rgba(255,255,255,0.5)" />
+                          {/* Front wave layer */}
+                          <motion.path
+                            d="M 40 8 Q 90 18 140 8 T 240 8 L 240 225 L 40 225 Z"
+                            fill="url(#vmLiquidGrad)"
+                            animate={animateActive ? { x: [18, -18, 18] } : undefined}
+                            transition={{ duration: 2.9, repeat: Infinity, ease: 'easeInOut' }}
+                          />
+                          {/* Bright liquid surface meniscus line */}
+                          <motion.path
+                            d="M 40 8 Q 90 18 140 8 T 240 8"
+                            fill="none"
+                            stroke="#fff3d6"
+                            strokeWidth="1.8"
+                            opacity="0.85"
+                            animate={animateActive ? { x: [18, -18, 18] } : undefined}
+                            transition={{ duration: 2.9, repeat: Infinity, ease: 'easeInOut' }}
+                          />
+
+                          {/* Rising micro-bubbles */}
+                          <motion.circle
+                            cx="122"
+                            cy="115"
+                            r="2.8"
+                            fill="rgba(255,255,255,0.6)"
+                            animate={animateActive ? { y: [0, -85], opacity: [0, 0.85, 0] } : undefined}
+                            transition={{ duration: 2.6, repeat: Infinity, delay: 0.2 }}
+                          />
+                          <motion.circle
+                            cx="154"
+                            cy="135"
+                            r="2.1"
+                            fill="rgba(255,255,255,0.55)"
+                            animate={animateActive ? { y: [0, -95], opacity: [0, 0.8, 0] } : undefined}
+                            transition={{ duration: 3.1, repeat: Infinity, delay: 0.9 }}
+                          />
+                          <motion.circle
+                            cx="138"
+                            cy="152"
+                            r="3.2"
+                            fill="rgba(255,255,255,0.5)"
+                            animate={animateActive ? { y: [0, -105], opacity: [0, 0.75, 0] } : undefined}
+                            transition={{ duration: 2.8, repeat: Infinity, delay: 1.5 }}
+                          />
+                        </motion.g>
                       </motion.g>
+
+                      {/* Sweeping glass glare */}
+                      {animateActive && (
+                        <motion.rect
+                          x="40"
+                          y="0"
+                          width="48"
+                          height="240"
+                          fill="url(#vmGlareGrad)"
+                          animate={{ x: [40, 220] }}
+                          transition={{
+                            duration: 2.4,
+                            repeat: Infinity,
+                            repeatDelay: 2.6,
+                            ease: 'easeInOut',
+                          }}
+                        />
+                      )}
                     </g>
 
-                    {/* Glass outline & seam */}
+                    {/* Glass rim, seam & white shine streaks */}
                     <rect
                       x="92"
-                      y="22"
+                      y="18"
                       width="96"
                       height="196"
                       rx="48"
                       fill="none"
-                      stroke="url(#capsuleGlassRim)"
-                      strokeWidth="2.4"
+                      stroke="rgba(255, 255, 255, 0.65)"
+                      strokeWidth="2"
                     />
                     <line
                       x1="93"
-                      y1="120"
+                      y1="116"
                       x2="187"
-                      y2="120"
-                      stroke="rgba(15, 118, 110, 0.42)"
-                      strokeWidth="1.4"
+                      y2="116"
+                      stroke="rgba(255, 255, 255, 0.45)"
+                      strokeWidth="1.2"
                     />
-
-                    {/* Specular glass shine */}
                     <path
-                      d="M 110 50 L 110 105"
-                      stroke="rgba(255,255,255,0.62)"
-                      strokeWidth="4.5"
+                      d="M 109 44 L 109 98"
+                      stroke="rgba(255, 255, 255, 0.7)"
+                      strokeWidth="4.2"
                       strokeLinecap="round"
                     />
                     <path
-                      d="M 110 135 L 110 182"
-                      stroke="rgba(255,255,255,0.42)"
-                      strokeWidth="3.5"
+                      d="M 109 132 L 109 180"
+                      stroke="rgba(255, 255, 255, 0.45)"
+                      strokeWidth="3.2"
                       strokeLinecap="round"
                     />
 
-                    {/* Spark burst when halves join */}
-                    {!reducedMotion && (
-                      <motion.g
-                        style={{
-                          opacity: sparkOpacity,
-                          scale: sparkScale,
-                          transformOrigin: '140px 120px',
-                        }}
-                      >
-                        <line x1="74" y1="120" x2="86" y2="120" stroke="#d4892a" strokeWidth="2" strokeLinecap="round" />
-                        <line x1="194" y1="120" x2="206" y2="120" stroke="#d4892a" strokeWidth="2" strokeLinecap="round" />
-                        <line x1="80" y1="104" x2="90" y2="111" stroke="#d4892a" strokeWidth="1.8" strokeLinecap="round" />
-                        <line x1="200" y1="104" x2="190" y2="111" stroke="#d4892a" strokeWidth="1.8" strokeLinecap="round" />
-                      </motion.g>
+                    {/* Join ring + spark burst */}
+                    {animateActive && (
+                      <>
+                        <motion.circle
+                          cx="140"
+                          cy="116"
+                          r="22"
+                          fill="none"
+                          stroke="#f3c06b"
+                          strokeWidth="2"
+                          initial={{ scale: 0.4, opacity: 0 }}
+                          animate={{ scale: [0.4, 2.1], opacity: [0, 0.9, 0] }}
+                          transition={{ duration: 0.65, delay: 1.32, ease: 'easeOut' }}
+                          style={{ transformOrigin: '140px 116px' }}
+                        />
+                        <motion.g
+                          initial={{ scale: 0.5, opacity: 0 }}
+                          animate={{ scale: [0.5, 1.35], opacity: [0, 1, 0] }}
+                          transition={{ duration: 0.55, delay: 1.35, ease: 'easeOut' }}
+                          style={{ transformOrigin: '140px 116px' }}
+                        >
+                          <line x1="72" y1="116" x2="86" y2="116" stroke="#f3c06b" strokeWidth="2.2" strokeLinecap="round" />
+                          <line x1="194" y1="116" x2="208" y2="116" stroke="#f3c06b" strokeWidth="2.2" strokeLinecap="round" />
+                          <line x1="78" y1="98" x2="90" y2="106" stroke="#f3c06b" strokeWidth="2" strokeLinecap="round" />
+                          <line x1="202" y1="98" x2="190" y2="106" stroke="#f3c06b" strokeWidth="2" strokeLinecap="round" />
+                          <line x1="78" y1="134" x2="90" y2="126" stroke="#f3c06b" strokeWidth="2" strokeLinecap="round" />
+                          <line x1="202" y1="134" x2="190" y2="126" stroke="#f3c06b" strokeWidth="2" strokeLinecap="round" />
+                        </motion.g>
+                      </>
                     )}
                   </g>
                 </svg>
               </motion.div>
-              <div className="vm-capsule-shadow" />
+
+              {/* Soft shadow that shrinks as the capsule rises */}
+              <motion.div
+                className="vm-capsule-shadow"
+                animate={animateActive ? { scale: [1, 0.78, 1], opacity: [0.7, 0.42, 0.7] } : undefined}
+                transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+              />
             </div>
 
             <div className="vm-tags-row">
-              {VISION_TAGS.map((tag) => (
-                <span key={tag} className="vm-pill-tag">
-                  {tag}
-                </span>
-              ))}
+              {VISION_CHIPS.map((chip, idx) => {
+                const isLit = reducedMotion || litChips > idx;
+                return (
+                  <span
+                    key={chip.id}
+                    className={`vm-pill-tag ${isLit ? 'is-lit' : ''}`}
+                  >
+                    {chip.label}
+                  </span>
+                );
+              })}
             </div>
 
             <p className="about-v2-card-copy">
               To provide high-quality and affordable pharmaceutical products to our clients across
               domestic and international markets.
             </p>
-          </TiltCard>
+          </article>
 
-          {/* RIGHT CARD: OUR MISSION (VALUES HUB + MARKETS MAP) */}
-          <TiltCard className="about-v2-card vm-card" reducedMotion={reducedMotion}>
-            <span className="about-teal-eyebrow">Our Mission</span>
-            <h3 className="about-v2-card-title">Enduring Global Partnerships</h3>
-
-            <div className="vm-mission-tabs" role="tablist" aria-label="Mission views">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={missionTab === 'values'}
-                className={`vm-tab-btn ${missionTab === 'values' ? 'is-active' : ''}`}
-                onClick={() => setMissionTab('values')}
-              >
-                Values
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={missionTab === 'markets'}
-                className={`vm-tab-btn ${missionTab === 'markets' ? 'is-active' : ''}`}
-                onClick={() => setMissionTab('markets')}
-              >
-                Markets
-              </button>
+          {/* MISSION CARD */}
+          <article className="about-v2-card vm-card">
+            <div className="vm-card-label-row">
+              <span className="about-teal-eyebrow vm-label-inline">Our Mission</span>
+              <div className="vm-mission-tabs" role="tablist" aria-label="Mission views">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={missionTab === 'values'}
+                  className={`vm-tab-btn ${missionTab === 'values' ? 'is-active' : ''}`}
+                  onClick={() => setMissionTab('values')}
+                >
+                  Values
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={missionTab === 'markets'}
+                  className={`vm-tab-btn ${missionTab === 'markets' ? 'is-active' : ''}`}
+                  onClick={() => setMissionTab('markets')}
+                >
+                  Markets
+                </button>
+              </div>
             </div>
+
+            <h3 className="about-v2-card-title vm-card-heading">Enduring Global Partnerships</h3>
 
             <AnimatePresence mode="wait">
               {missionTab === 'values' ? (
                 <motion.div
                   key="values-view"
                   className="vm-mission-stage"
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25, ease: EASE_LUXURY }}
+                  transition={{ duration: 0.22, ease: EASE_LUXURY }}
                 >
-                  <svg viewBox="0 0 360 245" className="vm-hub-svg" role="img" aria-label="Mission values hub">
+                  <svg
+                    viewBox="0 0 360 232"
+                    className="vm-hub-svg"
+                    role="img"
+                    aria-label="Mission values hub connecting Partners with Trust, Transparency, Ethics, and Compliance"
+                  >
+                    <defs>
+                      <radialGradient id="vmHubGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stopColor="#d4892a" stopOpacity="0.45" />
+                        <stop offset="100%" stopColor="#d4892a" stopOpacity="0" />
+                      </radialGradient>
+                    </defs>
+
+                    <circle cx={HUB.x} cy={HUB.y} r="54" fill="url(#vmHubGlow)" />
+
                     {MISSION_VALUES.map((val) => {
                       const isActive = val.id === activeValueId;
                       return (
                         <g key={val.id}>
-                          <line
+                          {/* Spoke drawing in */}
+                          <motion.line
                             x1={HUB.x}
                             y1={HUB.y}
                             x2={val.x}
                             y2={val.y}
                             className={`vm-hub-line ${isActive ? 'is-active' : ''}`}
+                            initial={reducedMotion ? { pathLength: 1 } : { pathLength: 0 }}
+                            animate={hasEntered ? { pathLength: 1 } : { pathLength: 0 }}
+                            transition={{
+                              duration: reducedMotion ? 0 : 0.65,
+                              delay: reducedMotion ? 0 : val.delay,
+                              ease: EASE_LUXURY,
+                            }}
                           />
+
+                          {/* Travelling gold pulse dot from node to hub */}
+                          {animateActive && (
+                            <motion.circle
+                              r="3"
+                              fill="#d4892a"
+                              initial={{ cx: val.x, cy: val.y, opacity: 0 }}
+                              animate={{
+                                cx: [val.x, HUB.x],
+                                cy: [val.y, HUB.y],
+                                opacity: [0, 0.95, 0],
+                              }}
+                              transition={{
+                                duration: 2.1,
+                                repeat: Infinity,
+                                repeatDelay: 0.9,
+                                delay: val.delay + 0.6,
+                                ease: 'easeInOut',
+                              }}
+                            />
+                          )}
+
+                          {/* Interactive Value Node */}
                           <g
                             role="button"
                             tabIndex={0}
-                            aria-label={val.label}
+                            aria-pressed={isActive}
+                            aria-label={`${val.label}: ${val.summary}`}
                             className={`vm-val-node ${isActive ? 'is-active' : ''}`}
                             onMouseEnter={() => setActiveValueId(val.id)}
                             onFocus={() => setActiveValueId(val.id)}
@@ -401,12 +596,23 @@ export default function VisionMissionSection() {
                             }}
                             style={{ cursor: 'pointer' }}
                           >
-                            <circle cx={val.x} cy={val.y} r="16" className="vm-val-halo" />
-                            <circle cx={val.x} cy={val.y} r="8" className="vm-val-dot" />
+                            <circle cx={val.x} cy={val.y} r="22" className="vm-val-hit" />
+                            <circle
+                              cx={val.x}
+                              cy={val.y}
+                              r={isActive ? 20 : 16}
+                              className="vm-val-halo"
+                            />
+                            <circle
+                              cx={val.x}
+                              cy={val.y}
+                              r={isActive ? 11 : 9}
+                              className="vm-val-dot"
+                            />
                             <text
-                              x={val.x + val.labelDx}
+                              x={val.x}
                               y={val.y + val.labelDy}
-                              textAnchor={val.textAnchor}
+                              textAnchor="middle"
                               className="vm-val-label"
                             >
                               {val.label}
@@ -430,53 +636,158 @@ export default function VisionMissionSection() {
                 <motion.div
                   key="markets-view"
                   className="vm-mission-stage"
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25, ease: EASE_LUXURY }}
+                  transition={{ duration: 0.22, ease: EASE_LUXURY }}
                 >
                   <svg
-                    viewBox={`0 0 ${miniMap.w} ${miniMap.h}`}
+                    viewBox={`0 0 ${worldMapDots.width} ${worldMapDots.height}`}
                     className="vm-mini-map-svg"
                     role="img"
-                    aria-label="Global export routes from Hyderabad"
+                    aria-label="Dotted world map with pharmaceutical trade routes radiating from Hyderabad, India"
                   >
-                    {miniMap.countries.map((c) => (
-                      <path
-                        key={c.id}
-                        d={c.d}
-                        className={c.isIndia ? 'vm-map-india' : 'vm-map-country'}
-                      />
-                    ))}
+                    <defs>
+                      <linearGradient id="vmDotSweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#d4892a" stopOpacity="0" />
+                        <stop offset="50%" stopColor="#d4892a" stopOpacity="0.28" />
+                        <stop offset="100%" stopColor="#d4892a" stopOpacity="0" />
+                      </linearGradient>
+                      <clipPath id="vmMapBoundsClip">
+                        <rect x="0" y="0" width={worldMapDots.width} height={worldMapDots.height} />
+                      </clipPath>
+                    </defs>
 
-                    {miniMap.routes.map((route, idx) => (
-                      <g key={route.id}>
-                        <path d={route.d} className="vm-map-route" fill="none" />
-                        {!reducedMotion && (
+                    {/* Light land fill underneath */}
+                    <g>
+                      {worldMapDots.landPaths.map((d, idx) => (
+                        <path key={idx} d={d} className="vm-map-land-fill" />
+                      ))}
+                    </g>
+
+                    {/* Pre-generated static land dots */}
+                    <g>
+                      {worldMapDots.dots.map(([cx, cy], idx) => (
+                        <circle key={idx} cx={cx} cy={cy} r="1.15" className="vm-map-dot" />
+                      ))}
+                    </g>
+
+                    {/* Sweeping highlight band across dots */}
+                    {animateActive && (
+                      <g clipPath="url(#vmMapBoundsClip)">
+                        <motion.rect
+                          x="-90"
+                          y="0"
+                          width="90"
+                          height={worldMapDots.height}
+                          fill="url(#vmDotSweepGrad)"
+                          animate={{ x: [-90, worldMapDots.width + 20] }}
+                          transition={{
+                            duration: 4.5,
+                            repeat: Infinity,
+                            repeatDelay: 1.5,
+                            ease: 'easeInOut',
+                          }}
+                        />
+                      </g>
+                    )}
+
+                    {/* Curved route lines, comets & pulsing destination rings */}
+                    {mapData.routes.map((route) => {
+                      const isSel = activeMarket?.name === route.name;
+                      return (
+                        <g key={route.name}>
                           <motion.path
                             d={route.d}
-                            className="vm-map-route-flow"
                             fill="none"
-                            strokeDasharray="6 14"
-                            animate={{ strokeDashoffset: [-80, 0] }}
+                            className={`vm-map-route ${isSel ? 'is-active' : ''}`}
+                            initial={reducedMotion ? { pathLength: 1 } : { pathLength: 0 }}
+                            animate={{ pathLength: 1 }}
                             transition={{
-                              duration: 2.2,
-                              repeat: Infinity,
-                              ease: 'linear',
-                              delay: idx * 0.2,
+                              duration: reducedMotion ? 0 : 0.85,
+                              delay: reducedMotion ? 0 : route.delay,
+                              ease: EASE_LUXURY,
                             }}
                           />
-                        )}
-                        <circle cx={route.endX} cy={route.endY} r="3" className="vm-map-dest" />
-                      </g>
-                    ))}
+                          {!reducedMotion && (
+                            <motion.path
+                              d={route.d}
+                              fill="none"
+                              className="vm-map-route-flow"
+                              strokeDasharray="6 18"
+                              animate={{ strokeDashoffset: [-96, 0] }}
+                              transition={{
+                                duration: 2.2,
+                                repeat: Infinity,
+                                ease: 'linear',
+                                delay: route.delay,
+                              }}
+                            />
+                          )}
 
-                    <circle cx={miniMap.hyd.x} cy={miniMap.hyd.y} r="4.5" className="vm-map-hyd" />
+                          {/* Pulsing ring at destination */}
+                          {!reducedMotion && (
+                            <motion.circle
+                              cx={route.endX}
+                              cy={route.endY}
+                              r="4"
+                              fill="none"
+                              className="vm-map-dest-pulse"
+                              animate={{ scale: [1, 2.3], opacity: [0.75, 0] }}
+                              transition={{
+                                duration: 2.1,
+                                repeat: Infinity,
+                                delay: route.delay,
+                                ease: 'easeOut',
+                              }}
+                              style={{ transformOrigin: `${route.endX}px ${route.endY}px` }}
+                            />
+                          )}
+
+                          {/* Interactive market node */}
+                          <g
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`Market: ${route.name}`}
+                            onMouseEnter={() => setActiveMarket(route)}
+                            onFocus={() => setActiveMarket(route)}
+                            onClick={() => setActiveMarket(route)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                setActiveMarket(route);
+                              }
+                            }}
+                            style={{ cursor: 'pointer' }}
+                          >
+                            <circle cx={route.endX} cy={route.endY} r="11" fill="transparent" />
+                            <circle
+                              cx={route.endX}
+                              cy={route.endY}
+                              r={isSel ? 4.8 : 3.4}
+                              className={`vm-map-dest ${isSel ? 'is-active' : ''}`}
+                            />
+                          </g>
+                        </g>
+                      );
+                    })}
+
+                    {/* Hyderabad Origin Hub */}
+                    <circle cx={mapData.hyd.x} cy={mapData.hyd.y} r="4.5" className="vm-map-hyd" />
                   </svg>
 
                   <div className="vm-value-caption">
-                    <strong>Hyderabad Export Corridors:</strong> Serving partners across UAE,
-                    Europe, Africa, the Americas, and Asia.
+                    {activeMarket ? (
+                      <>
+                        <strong>{activeMarket.name}:</strong> Active pharmaceutical sourcing &amp;
+                        export corridor from Hyderabad.
+                      </>
+                    ) : (
+                      <>
+                        <strong>Hyderabad Export Corridors:</strong> Hover or tap any market
+                        ({MARKETS.map((m) => m.name).join(', ')}).
+                      </>
+                    )}
                   </div>
                 </motion.div>
               )}
@@ -486,7 +797,7 @@ export default function VisionMissionSection() {
               To establish long-term, mutually beneficial relationships grounded in trust,
               transparency, ethics, and regulatory compliance.
             </p>
-          </TiltCard>
+          </article>
         </div>
       </div>
     </section>
