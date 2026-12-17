@@ -13,7 +13,12 @@ const NAV_ITEMS = [
 
 export function KrittikLogo({ light = false }) {
   return (
-    <Link to="/" className="brand-mark" aria-label="Krittik Pharma Private Limited Home">
+    <Link
+      to="/"
+      className="brand-mark"
+      aria-label="Krittik Pharma Private Limited Home"
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+    >
       <img
         src={light ? '/images/krittik-logo-hero.png' : '/images/krittik-logo-trimmed.png'}
         alt="Krittik Pharma Private Limited"
@@ -123,6 +128,11 @@ export function FloatingHeader({ theme = 'light', toggleTheme }) {
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) => `nav-item-link ${isActive ? 'active' : ''}`}
+                  onClick={() => {
+                    if (item.to === '/' && location.pathname === '/') {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
                 >
                   {item.label}
                 </NavLink>
@@ -211,7 +221,12 @@ export function FloatingHeader({ theme = 'light', toggleTheme }) {
                     <Link
                       to={item.to}
                       className="mobile-drawer-link"
-                      onClick={() => setDrawerOpen(false)}
+                      onClick={() => {
+                        setDrawerOpen(false);
+                        if (item.to === '/' && location.pathname === '/') {
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                      }}
                     >
                       {item.label}
                     </Link>
@@ -250,7 +265,9 @@ export function LuxuryFooter() {
           <div>
             <div className="footer-col-title">Navigation</div>
             <div className="footer-links-list">
-              <Link to="/">Home</Link>
+              <Link to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                Home
+              </Link>
               <Link to="/about-us">About Us</Link>
               <Link to="/products">Products</Link>
               <Link to="/services">Services</Link>
