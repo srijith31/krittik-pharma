@@ -254,7 +254,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. INTRODUCTION SECTION */}
+      {/* 2. WHY CHOOSE US - FIVE ATOMS, ONE COMPOUND */}
+      <WhyMoleculeSection />
+
+      {/* 3. CRED-STYLE SCROLL TEXT REVEAL */}
+      <CredTextRevealSection />
+
+      {/* 4. INTRODUCTION SECTION */}
       <section className="intro-section">
         <div className="container editorial-two-col">
           <MaskReveal>
@@ -355,12 +361,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* 5. WHY CHOOSE US - FIVE ATOMS, ONE COMPOUND */}
-      <WhyMoleculeSection />
-
-      {/* 6. CRED-STYLE SCROLL TEXT REVEAL */}
-      <CredTextRevealSection />
 
       {/* 7. CONTACT SECTION */}
       <section id="contact" className="contact-editorial-section">
