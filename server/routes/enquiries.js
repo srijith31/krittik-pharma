@@ -22,7 +22,7 @@ async function sendEnquiryEmail({ name, email, phone, company, message }) {
 
   const toEmail = process.env.ENQUIRY_TO_EMAIL || 'brilliantbrainsteam@gmail.com';
   const fromEmail =
-    process.env.ENQUIRY_FROM_EMAIL || 'Krittik Pharma Website <onboarding@resend.dev>';
+    process.env.ENQUIRY_FROM_EMAIL || 'Krittik Pharma <noreply@krittikpharma.com>';
 
   const html = `
     <div style="font-family: Arial, sans-serif; color: #2e2622; max-width: 600px;">
