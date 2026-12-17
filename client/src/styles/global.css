@@ -2216,12 +2216,130 @@ img {
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 20px;
+    padding: 0 18px;
+  }
+
+  .floating-header {
+    padding: 8px 0 10px;
+  }
+
+  .header-contact-bar {
+    justify-content: center;
+    font-size: 10px;
+    gap: 6px;
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+
+  .brand-mark img {
+    height: 40px !important;
+  }
+
+  .mobile-toggle-btn {
+    padding: 6px 12px;
+    font-size: 10.5px;
   }
 
   .hero-cinematic {
-    min-height: 86vh;
-    padding: 112px 0 72px;
+    min-height: 82vh;
+    padding: 120px 0 64px;
+  }
+
+  .hero-cinematic.hero-light .hero-bg-image {
+    object-position: 76% center;
+  }
+
+  .hero-cinematic.hero-light .hero-warm-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(247, 240, 228, 0.9) 0%,
+      rgba(247, 240, 228, 0.8) 60%,
+      rgba(247, 240, 228, 0.45) 100%
+    );
+  }
+
+  [data-theme='dark'] .hero-cinematic.hero-light .hero-warm-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 20, 17, 0.88) 0%,
+      rgba(24, 20, 17, 0.78) 60%,
+      rgba(24, 20, 17, 0.5) 100%
+    );
+  }
+
+  .hero-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 2.2px;
+    margin-bottom: 14px;
+  }
+
+  .hero-headline {
+    font-size: clamp(32px, 9vw, 44px);
+    margin-bottom: 16px;
+  }
+
+  .hero-subcopy {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 26px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero-actions a {
+    width: 100%;
+  }
+
+  .intro-section,
+  .capabilities-section,
+  .portfolio-section,
+  .contact-editorial-section {
+    padding: 44px 0;
+  }
+
+  .services-timeline-track {
+    left: 10px;
+  }
+
+  .timeline-row,
+  .timeline-row-left,
+  .timeline-row-right {
+    padding-left: 30px;
+  }
+
+  .timeline-node {
+    left: 10px;
+  }
+
+  .timeline-row-left .timeline-connector,
+  .timeline-row-right .timeline-connector {
+    left: 10px;
+    width: 20px;
+  }
+
+  .timeline-card-body {
+    padding: 16px 18px 18px;
+  }
+
+  .timeline-card-title {
+    font-size: 23px;
+  }
+
+  .cred-reveal-lead {
+    font-size: clamp(26px, 7.2vw, 34px);
+  }
+
+  .cred-reveal-body {
+    font-size: clamp(18px, 4.8vw, 22px);
+  }
+
+  .cred-reveal-closing {
+    font-size: clamp(17px, 4.5vw, 20px);
   }
 
   .capabilities-grid {
@@ -2234,12 +2352,22 @@ img {
     grid-template-columns: 1fr;
   }
 
+  .contact-editorial-grid {
+    padding: 20px 16px;
+    gap: 28px;
+  }
+
+  .enquiry-card {
+    padding: 20px 16px;
+  }
+
   .portfolio-marquee-card {
-    width: 250px;
+    width: 260px;
   }
 
   .catalogue-panel {
-    padding: 16px;
+    padding: 12px;
+    overflow-x: auto;
   }
 }
 
