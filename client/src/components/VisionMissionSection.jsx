@@ -17,8 +17,8 @@ const MISSION_VALUES = [
     id: 'trust',
     label: 'Trust',
     x: 84,
-    y: 48,
-    labelDy: 24,
+    y: 54,
+    labelDy: -22,
     summary: 'Consistent sourcing and reliable commitments that partners can count on.',
     delay: 0.15,
   },
@@ -26,8 +26,8 @@ const MISSION_VALUES = [
     id: 'transparency',
     label: 'Transparency',
     x: 276,
-    y: 48,
-    labelDy: 24,
+    y: 54,
+    labelDy: -22,
     summary: 'Clear documentation, open communication, and full visibility at every stage.',
     delay: 0.35,
   },
@@ -35,8 +35,8 @@ const MISSION_VALUES = [
     id: 'ethics',
     label: 'Ethics',
     x: 84,
-    y: 192,
-    labelDy: -20,
+    y: 182,
+    labelDy: 24,
     summary: 'Principled business conduct and fair, long-term stakeholder relationships.',
     delay: 0.55,
   },
@@ -44,14 +44,14 @@ const MISSION_VALUES = [
     id: 'compliance',
     label: 'Compliance',
     x: 276,
-    y: 192,
-    labelDy: -20,
+    y: 182,
+    labelDy: 24,
     summary: 'Strict adherence to GMP, US-FDA, WHO, and international regulatory standards.',
     delay: 0.75,
   },
 ];
 
-const HUB = { x: 180, y: 120 };
+const HUB = { x: 180, y: 118 };
 
 const MARKETS = [
   { name: 'UAE', lon: 55.27, lat: 25.2, lift: 18 },
