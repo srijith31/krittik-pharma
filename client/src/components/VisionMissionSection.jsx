@@ -270,93 +270,91 @@ export default function VisionMissionSection() {
                   viewBox="0 0 280 232"
                   className="vm-capsule-svg"
                   role="img"
-                  aria-label="Two-part glass pharmaceutical capsule joining Domestic and International halves and filling with golden liquid"
+                  aria-label="Realistic two-piece pharmaceutical capsule joining Domestic and International halves filled with pharmaceutical pellets"
                 >
                   <defs>
                     <clipPath id="vmCapsuleClip">
-                      <rect x="92" y="18" width="96" height="196" rx="48" />
+                      <rect x="95" y="21" width="90" height="190" rx="45" />
                     </clipPath>
+                    <filter id="vmCapsuleShadow" x="-20%" y="-15%" width="140%" height="140%">
+                      <feDropShadow dx="0" dy="8" stdDeviation="7" floodColor="#2c221b" floodOpacity="0.18" />
+                    </filter>
+                    <filter id="vmSoftBlur" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="2.8" />
+                    </filter>
                     <linearGradient id="vmTealHalfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#0b4f4a" stopOpacity="0.88" />
-                      <stop offset="45%" stopColor="#14847a" stopOpacity="0.72" />
-                      <stop offset="100%" stopColor="#093f3b" stopOpacity="0.9" />
+                      <stop offset="0%" stopColor="#073431" stopOpacity="0.95" />
+                      <stop offset="22%" stopColor="#168b80" stopOpacity="0.86" />
+                      <stop offset="48%" stopColor="#0e6860" stopOpacity="0.82" />
+                      <stop offset="82%" stopColor="#08403c" stopOpacity="0.92" />
+                      <stop offset="100%" stopColor="#0e5a54" stopOpacity="0.88" />
                     </linearGradient>
                     <linearGradient id="vmGoldHalfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#b87324" stopOpacity="0.86" />
-                      <stop offset="45%" stopColor="#e5a952" stopOpacity="0.74" />
-                      <stop offset="100%" stopColor="#9c5e17" stopOpacity="0.9" />
+                      <stop offset="0%" stopColor="#a6681e" stopOpacity="0.34" />
+                      <stop offset="24%" stopColor="#fffaf0" stopOpacity="0.22" />
+                      <stop offset="52%" stopColor="#f3d59c" stopOpacity="0.14" />
+                      <stop offset="85%" stopColor="#b07022" stopOpacity="0.3" />
+                      <stop offset="100%" stopColor="#e8c27d" stopOpacity="0.26" />
                     </linearGradient>
-                    <linearGradient id="vmLiquidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#f3c06b" />
-                      <stop offset="55%" stopColor="#d4892a" />
-                      <stop offset="100%" stopColor="#a66012" />
+                    <linearGradient id="vmCylinderShade" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#1e1814" stopOpacity="0.24" />
+                      <stop offset="18%" stopColor="#ffffff" stopOpacity="0.28" />
+                      <stop offset="36%" stopColor="#ffffff" stopOpacity="0.06" />
+                      <stop offset="76%" stopColor="#1e1814" stopOpacity="0.12" />
+                      <stop offset="92%" stopColor="#1e1814" stopOpacity="0.22" />
+                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0.16" />
+                    </linearGradient>
+                    <linearGradient id="vmSeamShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#000000" stopOpacity="0.26" />
+                      <stop offset="100%" stopColor="#000000" stopOpacity="0" />
                     </linearGradient>
                     <linearGradient id="vmGlareGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-                      <stop offset="50%" stopColor="#ffffff" stopOpacity="0.45" />
+                      <stop offset="50%" stopColor="#ffffff" stopOpacity="0.48" />
                       <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
                     </linearGradient>
-                    <radialGradient id="granuleGold" cx="35%" cy="32%" r="65%">
-                      <stop offset="0%" stopColor="#fae0a8" />
-                      <stop offset="55%" stopColor="#d4892a" />
-                      <stop offset="100%" stopColor="#935610" />
+                    <radialGradient id="granuleGold" cx="32%" cy="28%" r="68%">
+                      <stop offset="0%" stopColor="#ffeab8" />
+                      <stop offset="45%" stopColor="#d98f32" />
+                      <stop offset="88%" stopColor="#945510" />
+                      <stop offset="100%" stopColor="#6b3c09" />
                     </radialGradient>
-                    <radialGradient id="granuleGoldLight" cx="35%" cy="32%" r="65%">
-                      <stop offset="0%" stopColor="#fff4d6" />
-                      <stop offset="55%" stopColor="#e5aa54" />
-                      <stop offset="100%" stopColor="#b2701c" />
+                    <radialGradient id="granuleGoldLight" cx="32%" cy="28%" r="68%">
+                      <stop offset="0%" stopColor="#fff8e3" />
+                      <stop offset="50%" stopColor="#eab360" />
+                      <stop offset="90%" stopColor="#ad6d1b" />
+                      <stop offset="100%" stopColor="#7c4c0e" />
                     </radialGradient>
-                    <radialGradient id="granuleIvory" cx="35%" cy="32%" r="65%">
+                    <radialGradient id="granuleIvory" cx="32%" cy="28%" r="68%">
                       <stop offset="0%" stopColor="#ffffff" />
-                      <stop offset="60%" stopColor="#efe5d2" />
-                      <stop offset="100%" stopColor="#c4b296" />
+                      <stop offset="55%" stopColor="#f0e6d4" />
+                      <stop offset="90%" stopColor="#bfb097" />
+                      <stop offset="100%" stopColor="#94846b" />
                     </radialGradient>
-                    <radialGradient id="granuleTeal" cx="35%" cy="32%" r="65%">
-                      <stop offset="0%" stopColor="#8ce6dc" />
-                      <stop offset="55%" stopColor="#14847a" />
-                      <stop offset="100%" stopColor="#094842" />
+                    <radialGradient id="granuleTeal" cx="32%" cy="28%" r="68%">
+                      <stop offset="0%" stopColor="#b0f2ea" />
+                      <stop offset="48%" stopColor="#168c82" />
+                      <stop offset="88%" stopColor="#084742" />
+                      <stop offset="100%" stopColor="#042b28" />
                     </radialGradient>
                   </defs>
 
-                  <g transform="rotate(34 140 116)">
-                    {/* Top Teal Half (Domestic) */}
-                    <motion.g
-                      initial={reducedMotion ? { y: 0 } : { y: -32 }}
-                      animate={hasEntered ? { y: 0 } : { y: -32 }}
-                      transition={{ duration: 1.35, ease: EASE_LUXURY }}
-                    >
-                      <path
-                        d="M 92 116 L 92 66 A 48 48 0 0 1 188 66 L 188 116 Z"
-                        fill="url(#vmTealHalfGrad)"
-                      />
-                      <motion.text
-                        x="140"
-                        y="76"
-                        textAnchor="middle"
-                        className="vm-half-label"
-                        initial={reducedMotion ? { opacity: 0 } : { opacity: 1 }}
-                        animate={hasEntered ? { opacity: [1, 1, 0] } : { opacity: 1 }}
-                        transition={{ duration: 1.9, times: [0, 0.72, 1] }}
-                      >
-                        Domestic
-                      </motion.text>
-                    </motion.g>
-
-                    {/* Bottom Gold Half (International) */}
+                  <g transform="rotate(34 140 116)" filter="url(#vmCapsuleShadow)">
+                    {/* 1. Bottom Clear/Amber Body (International) - slightly narrower for realistic capsule fit */}
                     <motion.g
                       initial={reducedMotion ? { y: 0 } : { y: 32 }}
                       animate={hasEntered ? { y: 0 } : { y: 32 }}
                       transition={{ duration: 1.35, ease: EASE_LUXURY }}
                     >
                       <path
-                        d="M 92 116 L 188 116 L 188 166 A 48 48 0 0 1 92 166 Z"
+                        d="M 95 108 L 185 108 L 185 166 A 45 45 0 0 1 95 166 Z"
                         fill="url(#vmGoldHalfGrad)"
                       />
                       <motion.text
                         x="140"
                         y="162"
                         textAnchor="middle"
-                        className="vm-half-label"
+                        className="vm-half-label vm-half-label-dark"
                         initial={reducedMotion ? { opacity: 0 } : { opacity: 1 }}
                         animate={hasEntered ? { opacity: [1, 1, 0] } : { opacity: 1 }}
                         transition={{ duration: 1.9, times: [0, 0.72, 1] }}
@@ -365,7 +363,7 @@ export default function VisionMissionSection() {
                       </motion.text>
                     </motion.g>
 
-                    {/* Pharmaceutical Granules / Pellets cascading & settling inside capsule */}
+                    {/* 2. Pharmaceutical Granules / Pellets cascading & settling inside capsule */}
                     <g clipPath="url(#vmCapsuleClip)">
                       <motion.g
                         animate={{ rotate: sloshDeg * 0.45 }}
@@ -379,6 +377,8 @@ export default function VisionMissionSection() {
                             cy={g.cy}
                             r={g.r}
                             fill={g.fill}
+                            stroke="rgba(44, 34, 27, 0.14)"
+                            strokeWidth="0.4"
                             initial={
                               reducedMotion
                                 ? { y: 0, opacity: 1, scale: 1 }
@@ -409,8 +409,51 @@ export default function VisionMissionSection() {
                           />
                         ))}
                       </motion.g>
+                    </g>
 
-                      {/* Sweeping glass glare */}
+                    {/* 3. Top Translucent Teal Cap (Domestic) - slightly wider so it overlaps the body */}
+                    <motion.g
+                      initial={reducedMotion ? { y: 0 } : { y: -32 }}
+                      animate={hasEntered ? { y: 0 } : { y: -32 }}
+                      transition={{ duration: 1.35, ease: EASE_LUXURY }}
+                    >
+                      {/* Subtle shadow cast by cap rim onto body */}
+                      <rect x="95" y="114" width="90" height="7" fill="url(#vmSeamShadow)" />
+                      <path
+                        d="M 91 114 L 91 66 A 49 49 0 0 1 189 66 L 189 114 Q 140 118 91 114 Z"
+                        fill="url(#vmTealHalfGrad)"
+                      />
+                      {/* Cap rim edge highlight */}
+                      <path
+                        d="M 91 114 Q 140 118 189 114"
+                        fill="none"
+                        stroke="rgba(255, 255, 255, 0.38)"
+                        strokeWidth="1.3"
+                      />
+                      <motion.text
+                        x="140"
+                        y="76"
+                        textAnchor="middle"
+                        className="vm-half-label"
+                        initial={reducedMotion ? { opacity: 0 } : { opacity: 1 }}
+                        animate={hasEntered ? { opacity: [1, 1, 0] } : { opacity: 1 }}
+                        transition={{ duration: 1.9, times: [0, 0.72, 1] }}
+                      >
+                        Domestic
+                      </motion.text>
+                    </motion.g>
+
+                    {/* 4. 3D Cylindrical Shading, Specular Reflections & Sweeping Glare */}
+                    <g clipPath="url(#vmCapsuleClip)">
+                      <rect
+                        x="91"
+                        y="17"
+                        width="98"
+                        height="198"
+                        rx="49"
+                        fill="url(#vmCylinderShade)"
+                        pointerEvents="none"
+                      />
                       {animateActive && (
                         <motion.rect
                           x="40"
@@ -429,36 +472,38 @@ export default function VisionMissionSection() {
                       )}
                     </g>
 
-                    {/* Glass rim, seam & white shine streaks */}
-                    <rect
-                      x="92"
-                      y="18"
-                      width="96"
-                      height="196"
-                      rx="48"
+                    {/* Soft blurred glossy gelatin highlight band */}
+                    <path
+                      d="M 106 40 C 103 65 103 160 106 184"
                       fill="none"
-                      stroke="rgba(255, 255, 255, 0.65)"
-                      strokeWidth="2"
+                      stroke="rgba(255, 255, 255, 0.58)"
+                      strokeWidth="5.5"
+                      strokeLinecap="round"
+                      filter="url(#vmSoftBlur)"
                     />
-                    <line
-                      x1="93"
-                      y1="116"
-                      x2="187"
-                      y2="116"
+                    {/* Crisp secondary specular highlight */}
+                    <path
+                      d="M 111 46 L 111 102"
+                      stroke="rgba(255, 255, 255, 0.75)"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M 112 126 L 112 178"
+                      stroke="rgba(255, 255, 255, 0.45)"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                    {/* Outer gelatin edge */}
+                    <rect
+                      x="95"
+                      y="21"
+                      width="90"
+                      height="190"
+                      rx="45"
+                      fill="none"
                       stroke="rgba(255, 255, 255, 0.45)"
                       strokeWidth="1.2"
-                    />
-                    <path
-                      d="M 109 44 L 109 98"
-                      stroke="rgba(255, 255, 255, 0.7)"
-                      strokeWidth="4.2"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M 109 132 L 109 180"
-                      stroke="rgba(255, 255, 255, 0.45)"
-                      strokeWidth="3.2"
-                      strokeLinecap="round"
                     />
 
                     {/* Join ring + spark burst */}

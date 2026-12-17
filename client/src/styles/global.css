@@ -1984,6 +1984,10 @@ img {
   pointer-events: none;
 }
 
+.vm-half-label-dark {
+  fill: #3c3028;
+}
+
 .vm-capsule-stage {
   position: relative;
   display: flex;
