@@ -257,15 +257,17 @@ export default function VisionMissionSection() {
             </h3>
 
             <div className="vm-capsule-stage">
-              <motion.div
-                className="vm-capsule-float"
-                animate={
-                  animateActive
-                    ? { y: [0, -7, 0], rotate: [-1.2, 1.2, -1.2] }
-                    : { y: 0, rotate: 0 }
-                }
-                transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-              >
+              <div className="vm-capsule-visual-row">
+                <div className="vm-capsule-col">
+                  <motion.div
+                    className="vm-capsule-float"
+                    animate={
+                      animateActive
+                        ? { y: [0, -7, 0], rotate: [-1.2, 1.2, -1.2] }
+                        : { y: 0, rotate: 0 }
+                    }
+                    transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+                  >
                 <svg
                   viewBox="0 0 280 232"
                   className="vm-capsule-svg"
@@ -546,6 +548,114 @@ export default function VisionMissionSection() {
                 animate={animateActive ? { scale: [1, 0.78, 1], opacity: [0.7, 0.42, 0.7] } : undefined}
                 transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
               />
+                </div>
+
+                {/* Crystalline White API Powder Mound beside Capsule */}
+                <motion.div
+                  className="vm-api-powder-wrap"
+                  initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                  animate={hasEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                  transition={{ duration: 0.75, delay: reducedMotion ? 0 : 1.4, ease: EASE_LUXURY }}
+                >
+                  <svg
+                    viewBox="0 0 180 130"
+                    className="vm-api-powder-svg"
+                    role="img"
+                    aria-label="Pure white crystalline API powder in a glass dish"
+                  >
+                    <defs>
+                      <linearGradient id="apiPowderLit" x1="15%" y1="10%" x2="85%" y2="95%">
+                        <stop offset="0%" stopColor="#ffffff" />
+                        <stop offset="48%" stopColor="#f5f1e8" />
+                        <stop offset="100%" stopColor="#dcd3c3" />
+                      </linearGradient>
+                      <linearGradient id="apiPowderShade" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#ebe4d6" />
+                        <stop offset="100%" stopColor="#c7bba7" />
+                      </linearGradient>
+                      <linearGradient id="apiDishRim" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#0f766e" stopOpacity="0.35" />
+                        <stop offset="50%" stopColor="#ffffff" stopOpacity="0.85" />
+                        <stop offset="100%" stopColor="#0f766e" stopOpacity="0.35" />
+                      </linearGradient>
+                      <radialGradient id="apiDishShadow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stopColor="#2c221b" stopOpacity="0.2" />
+                        <stop offset="100%" stopColor="#2c221b" stopOpacity="0" />
+                      </radialGradient>
+                    </defs>
+
+                    {/* Soft surface shadow under glass dish */}
+                    <ellipse cx="90" cy="108" rx="74" ry="12" fill="url(#apiDishShadow)" />
+
+                    {/* Glass Petri Dish Back Rim */}
+                    <ellipse
+                      cx="90"
+                      cy="90"
+                      rx="68"
+                      ry="16"
+                      fill="rgba(255, 255, 255, 0.35)"
+                      stroke="url(#apiDishRim)"
+                      strokeWidth="1.4"
+                    />
+
+                    {/* Main API Powder Mound (Left lit slope + Right shaded slope) */}
+                    <path
+                      d="M 28 91 Q 52 72 68 50 Q 82 28 90 26 Q 98 28 112 50 Q 128 72 152 91 Q 90 103 28 91 Z"
+                      fill="url(#apiPowderLit)"
+                    />
+                    <path
+                      d="M 90 26 Q 98 28 112 50 Q 128 72 152 91 Q 116 99 88 97 Q 95 66 90 26 Z"
+                      fill="url(#apiPowderShade)"
+                      opacity="0.72"
+                    />
+
+                    {/* Fine ridge & crystalline texture highlights on powder */}
+                    <path
+                      d="M 46 84 Q 68 62 88 32"
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      opacity="0.8"
+                    />
+                    <path
+                      d="M 66 86 Q 80 68 92 46"
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth="1.1"
+                      strokeLinecap="round"
+                      opacity="0.65"
+                    />
+
+                    {/* Crystalline sparkles & micro-grains */}
+                    <circle cx="76" cy="54" r="1.2" fill="#ffffff" />
+                    <circle cx="84" cy="40" r="1.1" fill="#ffffff" />
+                    <circle cx="64" cy="70" r="1" fill="#ffffff" />
+                    <circle cx="104" cy="64" r="1" fill="#fffaf0" opacity="0.85" />
+                    <circle cx="118" cy="78" r="1.1" fill="#fffaf0" opacity="0.8" />
+                    <circle cx="52" cy="84" r="1.2" fill="#ffffff" />
+                    <circle cx="18" cy="100" r="1.3" fill="#efe9dc" />
+                    <circle cx="24" cy="104" r="0.9" fill="#ffffff" />
+                    <circle cx="158" cy="101" r="1.2" fill="#e4dccb" />
+                    <circle cx="164" cy="97" r="0.9" fill="#ffffff" />
+
+                    {/* Glass Petri Dish Front Wall & Rim */}
+                    <path
+                      d="M 22 90 L 22 98 A 68 16 0 0 0 158 98 L 158 90 A 68 16 0 0 1 22 90 Z"
+                      fill="rgba(255, 255, 255, 0.28)"
+                      stroke="url(#apiDishRim)"
+                      strokeWidth="1.2"
+                    />
+                    <path
+                      d="M 24 92 A 66 15 0 0 0 156 92"
+                      fill="none"
+                      stroke="rgba(255, 255, 255, 0.72)"
+                      strokeWidth="1.3"
+                    />
+                  </svg>
+                  <span className="vm-api-powder-label">API Powder</span>
+                </motion.div>
+              </div>
             </div>
 
             <div className="vm-tags-row">
