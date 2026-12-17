@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FadeUp } from '../components/MotionPrimitives';
-import IndiaSupplyMap from '../components/IndiaSupplyMap';
+import AboutHero from '../components/AboutHero';
 import ExpertiseMoleculeSection from '../components/ExpertiseMoleculeSection';
 import VisionMissionSection from '../components/VisionMissionSection';
 
@@ -16,25 +16,7 @@ export default function AboutPage() {
   return (
     <div className="about-page-v2">
       {/* 1. HERO */}
-      <section className="about-v2-hero">
-        <div className="container">
-          <FadeUp className="about-v2-hero-copy">
-            <span className="about-teal-eyebrow">About Krittik Pharma</span>
-            <h1 className="display-heading about-v2-hero-title">
-              Connecting pharmaceutical excellence worldwide.
-            </h1>
-            <p className="about-v2-hero-lead">
-              We are a trusted pharmaceutical trading partner sourcing certified APIs,
-              intermediates, specialty chemicals, and pellets from India&apos;s premier
-              manufacturers.
-            </p>
-          </FadeUp>
-
-          <FadeUp delay={0.1} className="about-v2-map-wrap">
-            <IndiaSupplyMap />
-          </FadeUp>
-        </div>
-      </section>
+      <AboutHero />
 
       {/* 2. STATS STRIP */}
       <section className="about-v2-stats-section" aria-label="Key Figures">
