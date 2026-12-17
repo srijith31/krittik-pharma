@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { FadeUp } from '../components/MotionPrimitives';
 import IndiaSupplyMap from '../components/IndiaSupplyMap';
 import ExpertiseMoleculeSection from '../components/ExpertiseMoleculeSection';
+import VisionMissionSection from '../components/VisionMissionSection';
 
 const STATS = [
   { value: '530+', label: 'Pharmaceutical Products' },
@@ -54,35 +55,8 @@ export default function AboutPage() {
       {/* 3. INTERACTIVE EXPERTISE MOLECULE */}
       <ExpertiseMoleculeSection />
 
-      {/* 4. VISION & MISSION SIDE-BY-SIDE */}
-      <section className="about-v2-section about-v2-section-alt">
-        <div className="container">
-          <FadeUp className="about-v2-section-head">
-            <span className="about-teal-eyebrow">Purpose &amp; Values</span>
-            <h2 className="display-heading about-v2-section-title">Vision &amp; Mission</h2>
-          </FadeUp>
-
-          <div className="about-v2-vm-grid">
-            <FadeUp className="about-v2-card about-v2-vm-card">
-              <span className="about-teal-eyebrow">Our Vision</span>
-              <h3 className="about-v2-card-title">Accessible Pharmaceutical Quality</h3>
-              <p className="about-v2-card-copy">
-                To provide high-quality and affordable pharmaceutical products to our clients
-                across domestic and international markets.
-              </p>
-            </FadeUp>
-
-            <FadeUp delay={0.08} className="about-v2-card about-v2-vm-card">
-              <span className="about-teal-eyebrow">Our Mission</span>
-              <h3 className="about-v2-card-title">Enduring Global Partnerships</h3>
-              <p className="about-v2-card-copy">
-                To establish long-term, mutually beneficial relationships grounded in trust,
-                transparency, ethics, and regulatory compliance.
-              </p>
-            </FadeUp>
-          </div>
-        </div>
-      </section>
+      {/* 4. VISION & MISSION */}
+      <VisionMissionSection />
 
       {/* 5. COMMITMENT CLOSING BANNER */}
       <section className="about-v2-banner-section">

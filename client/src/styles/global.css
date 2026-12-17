@@ -1917,6 +1917,227 @@ img {
   flex-shrink: 0;
 }
 
+/* Interactive Vision & Mission Section */
+.vm-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.vm-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid rgba(15, 118, 110, 0.32);
+  color: #0f766e;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.vm-replay-btn:hover {
+  background-color: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.vm-card {
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.vm-capsule-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 12px;
+}
+
+.vm-capsule-float {
+  width: 220px;
+  max-width: 100%;
+}
+
+.vm-capsule-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.vm-capsule-shell {
+  fill: rgba(255, 255, 255, 0.42);
+}
+
+.vm-capsule-shadow {
+  width: 120px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(60, 48, 40, 0.16) 0%, transparent 72%);
+  margin-top: -6px;
+}
+
+.vm-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.vm-pill-tag {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dark-brown);
+  background-color: #f3eee4;
+  border: 1px solid rgba(210, 191, 165, 0.72);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.vm-mission-tabs {
+  display: inline-flex;
+  gap: 6px;
+  align-self: flex-start;
+}
+
+.vm-tab-btn {
+  background-color: #f3eee4;
+  color: var(--text-secondary);
+  border: 1px solid rgba(210, 191, 165, 0.72);
+  border-radius: 999px;
+  padding: 6px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.vm-tab-btn.is-active {
+  background-color: #1c1917;
+  border-color: #1c1917;
+  color: #ffffff;
+}
+
+.vm-mission-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vm-hub-svg,
+.vm-mini-map-svg {
+  width: 100%;
+  max-height: 225px;
+  display: block;
+}
+
+.vm-hub-line {
+  stroke: rgba(15, 118, 110, 0.45);
+  stroke-width: 1.8;
+  transition: stroke 0.22s ease, stroke-width 0.22s ease;
+}
+
+.vm-hub-line.is-active {
+  stroke: #d4892a;
+  stroke-width: 2.5;
+}
+
+.vm-val-halo {
+  fill: transparent;
+  transition: fill 0.22s ease;
+}
+
+.vm-val-node.is-active .vm-val-halo,
+.vm-val-node:hover .vm-val-halo {
+  fill: rgba(212, 137, 42, 0.16);
+}
+
+.vm-val-dot {
+  fill: #0f665f;
+  transition: fill 0.22s ease;
+}
+
+.vm-val-node.is-active .vm-val-dot,
+.vm-val-node:hover .vm-val-dot {
+  fill: #d4892a;
+}
+
+.vm-val-node:focus-visible {
+  outline: none;
+}
+
+.vm-val-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: var(--dark-brown);
+}
+
+.vm-hub-center {
+  fill: #d4892a;
+}
+
+.vm-hub-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  fill: #ffffff;
+}
+
+.vm-value-caption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  background-color: #f3eee4;
+  border-radius: 6px;
+  padding: 9px 12px;
+}
+
+.vm-value-caption strong {
+  color: #0f766e;
+}
+
+.vm-map-country {
+  fill: rgba(206, 188, 160, 0.65);
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 0.4;
+}
+
+.vm-map-india {
+  fill: #d4892a;
+  stroke: #ffffff;
+  stroke-width: 0.6;
+}
+
+.vm-map-route {
+  stroke: rgba(15, 118, 110, 0.45);
+  stroke-width: 1.3;
+}
+
+.vm-map-route-flow {
+  stroke: #0f766e;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.vm-map-dest {
+  fill: #d4892a;
+}
+
+.vm-map-hyd {
+  fill: #0f766e;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
 .about-v2-vm-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -2063,6 +2284,43 @@ img {
 
 [data-theme='dark'] .expertise-mol-bullet {
   background-color: #2dd4bf;
+}
+
+[data-theme='dark'] .vm-replay-btn {
+  border-color: rgba(45, 212, 191, 0.35);
+  color: #2dd4bf;
+}
+
+[data-theme='dark'] .vm-replay-btn:hover {
+  background-color: #2dd4bf;
+  color: #14110f;
+}
+
+[data-theme='dark'] .vm-pill-tag,
+[data-theme='dark'] .vm-tab-btn,
+[data-theme='dark'] .vm-value-caption {
+  background-color: #1b1714;
+  border-color: rgba(45, 212, 191, 0.22);
+  color: #e5dccf;
+}
+
+[data-theme='dark'] .vm-tab-btn.is-active {
+  background-color: #2dd4bf;
+  border-color: #2dd4bf;
+  color: #14110f;
+}
+
+[data-theme='dark'] .vm-value-caption strong {
+  color: #2dd4bf;
+}
+
+[data-theme='dark'] .vm-val-label {
+  fill: #f5efe6;
+}
+
+[data-theme='dark'] .vm-map-country {
+  fill: rgba(118, 98, 78, 0.55);
+  stroke: rgba(255, 255, 255, 0.14);
 }
 
 @media (max-width: 900px) {
