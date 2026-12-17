@@ -524,7 +524,7 @@ img {
 /* Introduction Section */
 .intro-section {
   background-color: var(--cream);
-  padding: 64px 0;
+  padding: 40px 0;
 }
 
 .editorial-two-col {
@@ -585,7 +585,7 @@ img {
 /* What We Do - Capabilities (Beige Section) */
 .capabilities-section {
   background-color: #e9dfce;
-  padding: 72px 0;
+  padding: 42px 0;
   overflow-x: clip;
 }
 
@@ -594,7 +594,7 @@ img {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 42px;
+  margin-bottom: 28px;
 }
 
 .section-title-lg {
@@ -1003,7 +1003,7 @@ img {
 /* Products Portfolio (White Showcase) */
 .portfolio-section {
   background-color: var(--white);
-  padding: 64px 0;
+  padding: 42px 0;
   overflow-x: clip;
 }
 
@@ -1269,13 +1269,13 @@ img {
 /* CRED-style Scroll Text Reveal Section */
 .cred-reveal-section {
   background-color: var(--cream);
-  padding: clamp(36px, 4vw, 52px) 0 clamp(28px, 3vw, 38px);
+  padding: 34px 0 30px;
   border-top: 1px solid var(--border-sand);
   border-bottom: 1px solid var(--border-sand);
 }
 
 .cred-reveal-section + .contact-editorial-section {
-  padding-top: 38px;
+  padding-top: 32px;
 }
 
 .cred-reveal-inner {
@@ -1349,7 +1349,7 @@ img {
 /* Contact Section */
 .contact-editorial-section {
   background-color: var(--cream);
-  padding: 64px 0;
+  padding: 40px 0;
   scroll-margin-top: 96px;
 }
 
@@ -2659,7 +2659,7 @@ img {
   background-image: radial-gradient(var(--kp-dot) 1.2px, transparent 1.2px);
   background-size: 26px 26px;
   color: var(--kp-ink);
-  padding: clamp(36px, 4vw, 52px) clamp(16px, 4vw, 40px);
+  padding: 34px clamp(16px, 4vw, 40px) 26px;
   overflow-x: clip;
   border-top: 1px solid var(--border-sand);
 }
