@@ -1678,13 +1678,13 @@ img {
 }
 
 .about-v2-hero {
-  padding: clamp(132px, 13vw, 168px) 0 clamp(48px, 6vw, 72px);
+  padding: clamp(114px, 11vw, 136px) 0 28px;
   background-color: var(--cream);
 }
 
 .about-v2-hero-copy {
   max-width: 780px;
-  margin-bottom: clamp(32px, 4vw, 48px);
+  margin-bottom: 24px;
 }
 
 .about-v2-hero-title {
@@ -1701,22 +1701,22 @@ img {
 }
 
 .about-v2-map-wrap .india-map-card {
-  aspect-ratio: 16 / 9;
-  max-height: 540px;
+  aspect-ratio: 16 / 8.5;
+  max-height: 460px;
 }
 
 .about-v2-stats-section {
-  padding: clamp(28px, 4vw, 44px) 0;
+  padding: 0 0 32px;
 }
 
 .about-v2-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  gap: 20px;
   background-color: #fbf9f5;
   border: 1px solid rgba(15, 118, 110, 0.18);
   border-radius: 6px;
-  padding: clamp(24px, 3.2vw, 36px);
+  padding: 22px 28px;
 }
 
 .about-v2-stat-item {
@@ -1740,7 +1740,7 @@ img {
 }
 
 .about-v2-section {
-  padding: clamp(56px, 6.5vw, 88px) 0;
+  padding: clamp(32px, 3.6vw, 44px) 0;
 }
 
 .about-v2-section-alt {
@@ -1748,7 +1748,7 @@ img {
 }
 
 .about-v2-section-head {
-  margin-bottom: clamp(28px, 3.5vw, 40px);
+  margin-bottom: 22px;
 }
 
 .about-v2-section-title {
@@ -1771,10 +1771,10 @@ img {
   background-color: #fbf9f5;
   border: 1px solid rgba(210, 191, 165, 0.72);
   border-radius: 6px;
-  padding: clamp(24px, 3vw, 34px);
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .about-v2-card-icon {
@@ -1805,14 +1805,14 @@ img {
 }
 
 .about-v2-banner-section {
-  padding: clamp(56px, 6.5vw, 88px) 0 clamp(68px, 7.5vw, 96px);
+  padding: clamp(32px, 3.6vw, 44px) 0 clamp(40px, 4.5vw, 56px);
 }
 
 .about-v2-banner {
   background: linear-gradient(135deg, #133b37 0%, #0f2c29 100%);
   color: #f7f4ed;
   border-radius: 8px;
-  padding: clamp(40px, 5.5vw, 68px) clamp(24px, 5vw, 56px);
+  padding: clamp(32px, 4vw, 48px) clamp(24px, 4vw, 48px);
   text-align: center;
   display: flex;
   flex-direction: column;
