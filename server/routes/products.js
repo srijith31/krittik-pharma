@@ -1,6 +1,22 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import express from 'express';
 import mongoose from 'mongoose';
 import PDFDocument from 'pdfkit';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const LOGO_PATH = path.resolve(__dirname, '../assets/krittik-logo.png');
+
+let cachedLogoBuffer = null;
+try {
+  if (fs.existsSync(LOGO_PATH)) {
+    cachedLogoBuffer = fs.readFileSync(LOGO_PATH);
+  }
+} catch (err) {
+  console.warn('Could not preload PDF logo:', err.message);
+}
 import {
   ApiProduct,
   IntermediateProduct,
@@ -145,11 +161,39 @@ router.get('/:category/pdf', async (req, res) => {
     );
     doc.pipe(res);
 
-    doc.fontSize(16).fillColor('#3C3028').text('Krittik Pharma', { align: 'left' });
-    doc.fontSize(9).fillColor('#65594F').text('sales@krittikpharma.com | +91 9502913132');
-    doc.moveDown(0.8);
-    doc.fontSize(14).fillColor('#A47752').text(config.title, { align: 'center' });
-    doc.moveDown(1);
+    const headerTop = 36;
+    if (cachedLogoBuffer) {
+      doc.image(cachedLogoBuffer, 40, headerTop, { fit: [150, 44] });
+    }
+    doc
+      .fontSize(14)
+      .fillColor('#3C3028')
+      .text('Krittik Pharma Private Limited', 200, headerTop + 6, {
+        width: 355,
+        align: 'right',
+      });
+    doc
+      .fontSize(9)
+      .fillColor('#65594F')
+      .text('sales@krittikpharma.com  |  +91 9502913132', 200, headerTop + 24, {
+        width: 355,
+        align: 'right',
+      });
+
+    const dividerY = headerTop + 52;
+    doc
+      .moveTo(40, dividerY)
+      .lineTo(555, dividerY)
+      .strokeColor('#D8CFC5')
+      .lineWidth(0.75)
+      .stroke();
+
+    doc.y = dividerY + 14;
+    doc.fontSize(14).fillColor('#A47752').text(config.title, 40, doc.y, {
+      width: 515,
+      align: 'center',
+    });
+    doc.moveDown(0.9);
 
     const startX = 40;
     let y = doc.y;
