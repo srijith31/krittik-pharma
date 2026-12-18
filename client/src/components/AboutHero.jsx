@@ -5,7 +5,7 @@ import IndiaSupplyMap from './IndiaSupplyMap';
 import styles from './AboutHero.module.css';
 
 const DEFAULT_STATS = [
-  { value: 6, label: 'Regions served from our Hyderabad hub' },
+  { value: 'HYD', label: 'Founded in Hyderabad — India’s pharmaceutical hub' },
   { value: 4, label: 'Product categories: APIs, intermediates, specialty chemicals, pellets' },
   { value: 1, label: 'Trusted sourcing partner for India’s premier manufacturers' },
 ];
@@ -20,10 +20,11 @@ const TICKER_ITEMS = [
 const HEADLINE_WORDS = ['Connecting', 'pharmaceutical', 'excellence', 'worldwide.'];
 
 function CountUpNumber({ target, reducedMotion }) {
-  const [val, setVal] = useState(reducedMotion ? target : 0);
+  const isNumeric = typeof target === 'number';
+  const [val, setVal] = useState(reducedMotion || !isNumeric ? target : 0);
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (!isNumeric || reducedMotion) {
       setVal(target);
       return;
     }
@@ -38,7 +39,7 @@ function CountUpNumber({ target, reducedMotion }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [target, reducedMotion]);
+  }, [target, isNumeric, reducedMotion]);
 
   return <span>{val}</span>;
 }
