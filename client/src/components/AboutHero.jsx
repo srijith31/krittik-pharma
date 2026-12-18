@@ -168,7 +168,11 @@ export default function AboutHero({ stats = DEFAULT_STATS }) {
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                <div className={styles['about-hero-stat-num']}>
+                <div
+                  className={`${styles['about-hero-stat-num']} ${
+                    typeof item.value !== 'number' ? styles['about-hero-stat-code'] : ''
+                  }`}
+                >
                   <CountUpNumber target={item.value} reducedMotion={reducedMotion} />
                 </div>
                 <div className={styles['about-hero-stat-label']}>{item.label}</div>
