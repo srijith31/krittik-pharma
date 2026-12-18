@@ -5,7 +5,7 @@ import IndiaSupplyMap from './IndiaSupplyMap';
 import styles from './AboutHero.module.css';
 
 const DEFAULT_STATS = [
-  { value: 'HYD', label: 'Founded in Hyderabad — India’s pharmaceutical hub' },
+  { value: 'HYD', label: 'Founded in Hyderabad — pharmaceutical trading hub' },
   { value: 4, label: 'Product categories: APIs, intermediates, specialty chemicals, pellets' },
   { value: 1, label: 'Trusted sourcing partner for India’s premier manufacturers' },
 ];
